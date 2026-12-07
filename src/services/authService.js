@@ -1,7 +1,4 @@
-const API_BASE = (
-  import.meta.env.VITE_API_BASE_URL ||
-  (import.meta.env.PROD ? 'https://school-tjs4.onrender.com' : '')
-).replace(/\/$/, '')
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')
 
 export async function sendOtp(email) {
   const res = await fetch(`${API_BASE}/api/auth/send-otp`, {

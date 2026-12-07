@@ -11,7 +11,7 @@ export function getCookieOptions(maxAgeMs) {
   return {
     httpOnly: true,
     secure: config.isProd,
-    sameSite: config.isProd ? 'none' : 'lax',
+    sameSite: 'lax',
     path: '/',
     ...(typeof maxAgeMs === 'number' ? { maxAge: maxAgeMs } : {}),
   };

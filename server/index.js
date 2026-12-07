@@ -24,6 +24,15 @@ app.use(
   })
 );
 
+app.use(async (_req, _res, next) => {
+  try {
+    await connectDB();
+  } catch (err) {
+    console.error('[db] MongoDB connection failed:', err?.message || 'Unknown error');
+  }
+  next();
+});
+
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true, db: getDbStatus() });
 });
@@ -52,4 +61,8 @@ async function startServer() {
   });
 }
 
-startServer();
+if (!process.env.VERCEL) {
+  startServer();
+}
+
+export default app;
