@@ -5,6 +5,7 @@ export function VerifyOtpPage({
   user,
   loading,
   pendingEmail,
+  devFallback = false,
   onVerified,
   onClearPendingEmail,
   onNavigate,
@@ -104,8 +105,18 @@ export function VerifyOtpPage({
           </div>
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Verify OTP</h1>
           <p className="mt-2 text-sm text-slate-500">
-            Enter the 6-digit code sent to{' '}
-            <span className="font-medium text-slate-900">{pendingEmail}</span>
+            {devFallback ? (
+              <>
+                Dev test mode for{' '}
+                <span className="font-medium text-slate-900">{pendingEmail}</span>. Enter your
+                dev verification code.
+              </>
+            ) : (
+              <>
+                Enter the 6-digit code sent to{' '}
+                <span className="font-medium text-slate-900">{pendingEmail}</span>
+              </>
+            )}
           </p>
         </div>
 

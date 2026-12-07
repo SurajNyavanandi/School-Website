@@ -32,15 +32,27 @@ function resolveSessionSecret() {
   return crypto.randomBytes(32).toString('hex');
 }
 
+function parseOrigins(raw) {
+  if (!raw || typeof raw !== 'string') {
+    return ['http://localhost:5173'];
+  }
+  return raw
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+}
+
 export const config = {
   port: Number(process.env.PORT) || 5000,
   isProd,
-  clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+  clientOrigins: parseOrigins(process.env.CLIENT_ORIGIN),
   sessionSecret: resolveSessionSecret(),
   resendApiKey: process.env.RESEND_API_KEY?.trim() || '',
   resendFromEmail:
     process.env.RESEND_FROM_EMAIL?.trim() || 'School Admin <onboarding@resend.dev>',
   mongodbUri: process.env.MONGODB_URI?.trim() || '',
+  dummyDirectLoginEmail: normalizeEmail(process.env.DUMMY_DIRECT_LOGIN_EMAIL),
+  footerSecret: process.env.FOOTER_SECRET?.trim() || '',
   sessionCookieName: 'school_session',
 };
 
@@ -55,4 +67,9 @@ export function normalizeEmail(email) {
 export function isAdminEmail(email) {
   const normalized = normalizeEmail(email);
   return Boolean(normalized) && adminGmails.has(normalized);
+}
+
+export function isDummyDirectLoginEmail(email) {
+  const normalized = normalizeEmail(email);
+  return Boolean(config.dummyDirectLoginEmail) && normalized === config.dummyDirectLoginEmail;
 }

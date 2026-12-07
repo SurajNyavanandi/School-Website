@@ -1,3 +1,5 @@
+import { resolveMediaToken } from './mediaFolders.js'
+
 export const STORY_HEADER = {
   greeting: 'Jai Shree Rama Om Namah Shivaya-26',
   intro:
@@ -5,6 +7,18 @@ export const STORY_HEADER = {
 }
 
 export const TIMELINE_YEARS = [
+  {
+    year: '1999',
+    entries: [],
+    months: [
+      {
+        name: 'July',
+        entries: [],
+        media: ['i38'].map(resolveMediaToken),
+      },
+    ],
+    media: [],
+  },
   {
     year: '2015',
     entries: [
@@ -21,13 +35,7 @@ export const TIMELINE_YEARS = [
       'Ee photo gurthundha? Appudu school nundi Basara tour ki vellinam, vere vere bus lalo. Sarangapur lo nuvvu adukuntu kindha paddav, edichav... aa place idhey. Aa visuals inka na mind lo alage thiruguthunnayi.',
       "Iga last Social exam aipoindhi. Last exam roju nuvvu, nee inko friend kalisi exam rasi me inti side naduchukuntu velthunnaru. Nuvvu natho matladatam adhey last roju. Aa roje nee number adugudham anukunna, kani appudu dhairyam lekunde (ante, eppudu kuda ledhu anuko). So, first time nee number adagatam ala miss ayyindhi. Kani nijam cheppalante, aa roju nuvvu number ichi unte, eeroju ee 'active.now' lani chuskuntu kurchune paristhithi undedhi kadhemo.",
     ],
-    media: [
-      {
-        type: 'image',
-        url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795431373/10th.jpg',
-        label: '2016 - Sarangapur / 10th',
-      },
-    ],
+    media: ['i4', 'i16', 'i52', 'i55', 'y56', 'y57'].map(resolveMediaToken),
   },
   {
     year: '2017',
@@ -59,33 +67,36 @@ export const TIMELINE_YEARS = [
       'Kani asalu highlight entante, appatlo nenu kotha Instagram account create chesina. (Pathadhi okati undedhi, adhi na friend gadu delete chesadu, aa story tarvatha cheptha). Asalu aa kotha Insta account create chesindhe NEE KOSAM.',
       "Andhulo nenu create chesina actual username 'VIRAT.TOddeM'. Endhuku ala pettukunnano telusa? Nee actual peru 'Oddem Shivani' kadha... nee username ki, nee inti peruki (Oddem) exact ga match avvali ani, aa letters ki sync ayyela pettukunna. Aa 'TOddeM' (TOM) anedhaniki actual reason nuvve. Na username ni ala set cheyadaniki nenu entha research chesano nake telusu. Kani nijam cheppu... peru matram bagundhi kadha?",
     ],
+    months: [
+      {
+        name: 'November',
+        entries: [],
+        media: ['i31'].map(resolveMediaToken),
+      },
+    ],
     media: [],
   },
   {
     year: '2021',
     entries: [],
-    media: [
+    months: [
       {
-        type: 'image',
-        url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795434664/2021Bathukkamma.jpg',
-        label: '2021 Bathukamma',
+        name: 'January',
+        entries: [],
+        media: ['y25 (12th)', 'y26 (12th)', 'y48 (12th)'].map(resolveMediaToken),
       },
       {
-        type: 'image',
-        url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795434661/2021BathukammaStory.jpg',
-        label: '2021 Bathukamma Story',
+        name: 'March',
+        entries: [],
+        media: ['y23 (16th)', 'y24 (16th)', 'y46'].map(resolveMediaToken),
       },
       {
-        type: 'image',
-        url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795434663/2021JanCloseFriendStory.jpg',
-        label: '2021 Jan Close Friend Story',
-      },
-      {
-        type: 'image',
-        url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795434665/2021JanCloseFriendStory2.jpg',
-        label: '2021 Jan Close Friend Story 2',
+        name: 'October',
+        entries: [],
+        media: ['y20 (13th)', 'y21 (14th)', 'y28 (23rd)', 'y47', 'y50 (14th)'].map(resolveMediaToken),
       },
     ],
+    media: [],
   },
   {
     year: '2022',
@@ -93,18 +104,14 @@ export const TIMELINE_YEARS = [
       'Nuvvu reply ichav, "Nuvvu aa college?" ani. Nuvvu aa message endhuku chesavo naku telusu, dhaniki reason kuda nenu ichina expectation ye ani naku telusu... lekunte nee nundi aa message kuda rakapothunde.',
       'Tarvatha nenu niku enni reels pampano, enni share chesano... nuvvu just react aithe chalu ani anukunevadini. Kani nuvvemo kanisam okka reel kuda pampaledhu. Kani okka reel pampav... dhani meaning naku 2022 lo artham kaledhu, ippudu 2026 lo artham ayyindhi hahaha.',
     ],
-    media: [
+    months: [
       {
-        type: 'image',
-        url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795431379/Green-0.1.jpg',
-        label: '2022 - Green 0.1',
-      },
-      {
-        type: 'image',
-        url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795431381/GetTogether1.jpg',
-        label: '2022 - Get Together 1',
+        name: 'September',
+        entries: [],
+        media: ['r15', 'z6'].map(resolveMediaToken),
       },
     ],
+    media: [],
   },
   {
     year: '2023',
@@ -114,51 +121,68 @@ export const TIMELINE_YEARS = [
     ],
     months: [
       {
+        name: 'March',
+        entries: [],
+        media: ['i36', 'r36', 'r37', 'r38', 'r39'].map(resolveMediaToken),
+      },
+      {
         name: 'April',
         entries: [
           'Chudu, igo nenu ye date roju ee reel niku pampudham ani save chesukunna... kani nenu eppudu pampina cheppu? Jan 2025 lo pampina. Naku emanna saradhana cheppu, antha late cheyadaniki?',
         ],
-        media: [],
+        media: ['v1'].map(resolveMediaToken),
+      },
+      {
+        name: 'May',
+        entries: [],
+        media: ['i6', 'i9'].map(resolveMediaToken),
+      },
+      {
+        name: 'June',
+        entries: [],
+        media: ['i56'].map(resolveMediaToken),
+      },
+      {
+        name: 'August',
+        entries: [],
+        media: ['y19 (10th)'].map(resolveMediaToken),
+      },
+      {
+        name: 'September',
+        entries: [],
+        media: ['i11', 'i23', 'v7'].map(resolveMediaToken),
       },
       {
         name: 'October',
         entries: [],
-        media: [
-          {
-            type: 'image',
-            url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795431394/Water-Dp.jpg',
-            label: '2023 Oct - Water DP',
-          },
-          {
-            type: 'image',
-            url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795434671/2023ActiveNowNotes2.jpg',
-            label: '2023 Oct - Active Now Notes',
-          },
-          {
-            type: 'image',
-            url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795434674/2023OctDussehra.jpg',
-            label: '2023 Oct - Dussehra',
-          },
-        ],
+        media: ['i21', 'v2', 'v3', 'y15 (22nd)', 'y17 (23rd)', 'y18 (23rd)', 'y35 (23rd)'].map(
+          resolveMediaToken
+        ),
+      },
+      {
+        name: 'November',
+        entries: [],
+        media: ['i12', 'i25'].map(resolveMediaToken),
+      },
+      {
+        name: 'December',
+        entries: [],
+        media: ['i15'].map(resolveMediaToken),
       },
     ],
-    media: [],
+    media: ['i1', 'i3', 'i20'].map(resolveMediaToken),
   },
   {
     year: '2024',
     entries: ['October lo job ravadam...'],
-    media: [
+    months: [
       {
-        type: 'image',
-        url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795431373/WaterDp.jpg',
-        label: '2024 - Water DP',
-      },
-      {
-        type: 'image',
-        url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795431374/WaterDp1.jpg',
-        label: '2024 - Water DP 1',
+        name: 'December',
+        entries: [],
+        media: ['i18'].map(resolveMediaToken),
       },
     ],
+    media: ['i8'].map(resolveMediaToken),
   },
   {
     year: '2025',
@@ -173,83 +197,42 @@ export const TIMELINE_YEARS = [
         entries: [
           'October 26th, 2024 lo naku job vachindhi, so 3 months intern annaru. Joining date Nov 15th—ante Nov 15th, Dec 15th, Jan 15th, Feb 15th... ante Feb 15th tarwatha full-time annaru. Kani nenu appati varaku aagakunda, exact ga Jan 22nd (Sri Ramuni prathistha roju) niku propose chesina. Iga aa roju aa proposal reel share chese mundhu nenu entha tension paddano nake telusu. Bayataki cheppale kani, motham pack aipoina asalu! Iga "Jai Shree Rama, Jai Shree Rama" anukunta mothaniki aithe share chesina. Kani asalu nenu aa reel share chesina tarwatha... evaraina \'Yes\' antaru lekapothe \'No\' antaru. Nuvvu \'No\' anav ani naku telusu, kani asalu ee \'Yes\' uu leka \'No\' oo kakunda, madhyalo ee "NICE" endhi ra anukunna! Asalu aa \'NICE\' endho, aa reel ki nuvvu navvadam endho naku em artham kale. Kani ee concept medha oka movie theesthe baguntundhi—ante hero propose cheyadam, heroine emo \'NICE\' ani cheppadam, hero dhanini ila decode cheyadam: "NICE lo first letter \'N\' undhi kabatti idhi \'No\' na, leka last letter \'E\' undhi ante \'Yes\' aa?" ani tension padadam! Baguntundhi kadha? Ila oka movie concept theesthe, movie name kuda \'NICE\' ani pettukovachu. Idhi interval scene lo pettochu—ee proposal scene vere level asalu, kadha?',
         ],
-        media: [
-          {
-            type: 'image',
-            url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795431382/T-shirtCollege.jpg',
-            label: '2025 Jan - College',
-          },
-        ],
+        media: ['i10', 'r22'].map(resolveMediaToken),
       },
       { name: 'February', entries: [], media: [] },
-      { name: 'March', entries: [], media: [] },
+      { name: 'March', entries: [], media: ['i14'].map(resolveMediaToken) },
       {
         name: 'April',
         entries: [],
         media: [
-          {
-            type: 'image',
-            url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795431383/Screenshot_20260402_171236_Instagram.jpg',
-            label: '2025 April - Instagram Screenshot',
-          },
-          {
-            type: 'image',
-            url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795434684/2025ShreeRamaNavami.jpg',
-            label: '2025 Shree Rama Navami',
-          },
-          {
-            type: 'image',
-            url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795434685/2025ShreeRamaNavami2.jpg',
-            label: '2025 Shree Rama Navami 2',
-          },
-        ],
+          'i2', 'i13', 'i17', 'i22', 'i24', 'i26', 'i27', 'i41',
+          'y14', 'y16 (6th)', 'y53 (6th)', 'y54 (7th)', 'y55 (8th)',
+        ].map(resolveMediaToken),
       },
       { name: 'May', entries: [], media: [] },
-      { name: 'June', entries: [], media: [] },
+      { name: 'June', entries: [], media: ['y11', 'i44'].map(resolveMediaToken) },
       {
         name: 'July',
         entries: [
           "Asalu nenu movies chudanu, kani endhuku chusano nake teliyadhu—endhuko aa '8 Vasantalu' movie chusanu. Kani chepthunna kadha, asalu nenu vere level lo connect ayyanu, nannu nenu chusukunnattu unde aa movie lo. Ala username lo peru ni add chesukovadam, malli aa one-side ga undadam, malli last lo aa letter aithe vere level asalu! Ante, naku kuda alage cheppalani undhi, kani cheppalenu kadha... andhukey \"8 Vasantalu movie chudu\" ani cheppina.",
         ],
-        media: [
-          {
-            type: 'image',
-            url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795434674/2025July25th.jpg',
-            label: '2025 July 25th',
-          },
-          {
-            type: 'image',
-            url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795434682/2025JulyBdy.jpg',
-            label: '2025 July Birthday',
-          },
-        ],
+        media: ['r24', 'y10', 'y12', 'y13', 'y29', 'y34', 'y51 (11th)'].map(resolveMediaToken),
       },
-      { name: 'August', entries: [], media: [] },
+      { name: 'August', entries: [], media: ['i33', 'i48'].map(resolveMediaToken) },
       {
         name: 'September',
         entries: [
           'Nuvvu Dussehra ki mundhu Jagtial ki vachinav kadha. Nenu aa roju mundhu varaku ninnu just school friend, crush lagane chusanu. Kani me bava valla inti dhaggara ma friend gadu me bava valla intiki pakkake untadu. Vadu just chepthadu, "Arey, me school friend vachindhi ra" ani (ante vadiki just okkate school ani matrame telusu). Kani nuvvu doctor ayna tarwatha chepthunna kadha, valla illu me bava valla intiki pakkane ani... so vadu tarwatha cheppindu nuvvu vellinaka, "Arey, me school friend vachindhi ra" ani. Aa roju vadu cheppindu, "Arey, last week me school friend vachindhi" ani. Nenu adigina, "Thanu ippudu ikkade undha?" ani, kani vadu cheppindu, "Vellipoindhi" ani. Kani aa roju vadu okka mata cheppindu—nuvvu me bava valliki cheppi untav ga nuvvu so-and-so doctor ani, so aa roju vadu nee range cheppindu, "So-and-so package" ani. Adhi nijamo kadho naku teliyadhu, kani nenu iga aa roju nundi eeroju varaku okkate decide ayya: asalu nee range veru. Veru ante veru anthe. Nenu aa roju message chesindhi kuda andhukey—asalu "Nee range veru, idhi asalu work out avvadhu, ee active now lu iga eerojutho appedham" ani chepdham ani fix ayya. Edhi aithe adhi ayyindhi ani nenu niku aa roju message pettindhi kuda andhukey. Kani nuvvu emo message chesthe nalugu rojulaki reply isthav. Edhi aithe adhi ayyindhi, ayna sare chepdham ani anukunna—"Nee range veru, asalu idhi workout kadhu, dinni ikkaditho apedham" ani. Kani nuvvu emo malli nalugu rojulaki reply isthav. Kani artham aithale—nuvvu emo green saree pettukoni \'vibe\' ani petkunnav. Naku emo em chesthunnano nake artham aithaledhu. Nenu cheppali ani anukunnadhi okkati ("Nee range veru, asalu idhi workout kadhu, dinni ikkaditho apedham" ani), kani nuvvu malli aa green saree lo DP petti \'vibe\' ani pette sariki naku em artham aithaledhu. Poni nuvvu emanna message chesthava? Ela chepdham ante ("Nee range veru, asalu idhi workout kadhu, dinni ikkaditho apedham" ani), kani nee side nundi asalu message ye radhu.',
         ],
-        media: [
-          {
-            type: 'image',
-            url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795431376/Screenshot_20260629_192123_Instagram.jpg',
-            label: '2025 Sep - Instagram',
-          },
-          {
-            type: 'image',
-            url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795431382/Green-1.jpg',
-            label: '2025 Sep - Green 1',
-          },
-        ],
+        media: ['i5', 'i28', 'i30', 'y8 (20th)', 'y58'].map(resolveMediaToken),
       },
-      { name: 'October', entries: [], media: [] },
+      { name: 'October', entries: [], media: ['i35', 'r25'].map(resolveMediaToken) },
       {
         name: 'November',
         entries: [
           'Nenu aa notes lo songs pettindhi—atleast nenu aa notes lo songs pedithe ayna, atleast na birthday roju ayna message chesthav. So, aa roju ayna ee vishayam chepdham ani fix ayya ("Nee range veru, asalu idhi workout kadhu, dinni ikkaditho apedham" ani). Nenu aa November time lo notes lo songs pettina oke okka intention idhey—atleast nuvvu birthday roju wish chesthe ee vishayam chepdham ani.',
         ],
-        media: [],
+        media: ['y6', 'y9', 'y52', 'z3', 'z4'].map(resolveMediaToken),
       },
       {
         name: 'December',
@@ -259,16 +242,10 @@ export const TIMELINE_YEARS = [
           'Sare, iga birthday ki kuda message cheyyalev. Poni tarwatha ayna nee nundi message vasthadha ante adhi radhu ani naku telusu—ante eppudu malli nene message cheyyali. Okavela chesthe nemo malli antav, "Endhuku?" antav, asalu em teliyanattu.',
           'Almost okka month iga active lo lenu, malli Jan lo nene vacha active loki. Just imagine chesko, aa okka wish nannu entha effect chesindho. Nuvvu active loki okkosari 4–5 hours pattina nenu wait chesthunde kadha. Nenu chepthunna kadha, almost kadhu kadha, asalu aa birthday roju eppatiki talchukonna ela feel ayyano nake telusu. Nuvvu okkaroju active loki rakuntene nenu message chesthunde, "Em ayyindhi, antha okay na?" ani. Alantidhi nuvvu aa okka wish enni side-laki dari teesindho chudu inka.',
         ],
-        media: [
-          {
-            type: 'image',
-            url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795434659/2025-ViratBdy.jpg',
-            label: '2025 Dec 11th - Virat Bdy',
-          },
-        ],
+        media: ['i29', 'i34', 'i40', 'i45', 'i47', 'i59'].map(resolveMediaToken),
       },
     ],
-    media: [],
+    media: ['i19', 'i32'].map(resolveMediaToken),
   },
   {
     year: '2026',
@@ -278,22 +255,10 @@ export const TIMELINE_YEARS = [
         name: 'January',
         entries: [],
         media: [
-          {
-            type: 'image',
-            url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795431381/GetTogether2.jpg',
-            label: '2026 Jan - Get Together 2',
-          },
-          {
-            type: 'image',
-            url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795431378/Tatto1.png',
-            label: '2026 Jan - Tattoo 1',
-          },
-          {
-            type: 'image',
-            url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795434661/2026JanStory.jpg',
-            label: '2026 Jan Story',
-          },
-        ],
+          'i39', 'i42', 'i60',
+          'r27', 'r28', 'r29', 'r30', 'r31', 'r32', 'r35',
+          'y4 (22nd)', 'y7 (19th)', 'y45',
+        ].map(resolveMediaToken),
       },
       {
         name: 'February',
@@ -306,26 +271,14 @@ export const TIMELINE_YEARS = [
           "Nuvvu aa roju atleast idhi reason, adhi reason ani cheppi, nuvvu 'bro' ani undi unte assalu aa mata naku kuda antha effect cheyyakapothunde. Nuvvu exams unnai ani cheppina, nenu meet avdham annadhi nee kosame—aa roju na kosam kadhu. Alage Feb 15th—ante aa roju ki 1 year aipoindhi job, ante inko 1 year aithe 2 years experience vasthundhi kadha, emanna aithe chuskovachu anna hope unde. Kani aa roju cheppevadini—okko one year aithe 2 years experience vasthe tarwatha emanna manage cheskovachu ani cheppali ani unde aa roju. Kani 'bro' ani edho reason tho cheppi undi unte, nenu kuda em anukokapothunde. Naku aa roju nuvvu unna situation ki 'bro' anadame manchidhi anipinchindhi. Kani untai kadha ee 11 years of expectations—nenu chepthunna kadha, idhi chepthe artham kadhu. Nuvvu reason lekunda 'bro' annav kadha, adhi... asalu nenu aa roju okka pic expect chesina anthe.",
           'Almost nuvvu \'bro\' anna one 10 days ke job resign chesina—adhi kuda without payslips and experience letter. Nenu em chesthunnano nake artham kale aa situation lo. Asalu nuvvu edho \'bro\' annav ani kadhu, adhe time lo office lo aa manager kuda work chesthunna, "Work cheyatle" antadu. Nenu petkunna expectations ye ivvi—nenu edho \'bro\' annav ani nenu ila chesanu ani chepthale okke time lo. Asalu nenu nuvvu wish cheyyakapoyina nenu aa 10 lakhs chitti—adhi intlo vallaki teliyakunda (nenu chepthunna kadha, naku nee medha unna expectations veru—aa roju Kohli birthday roju story lo pettina kadha, adhi naku nee medha unna expectations), adhe time lo manager nannu ala anadam—assalu em artham kale. Tarwatha anipinchindhi nenu teesukunna decision correct kadhu ani, kani chepthunna kadha, adhi explain chese situation kadhu. Adhi anthe—\'out of control\' antaru kadha, ala aipoindhi. Evariki cheppukovali idhi antha? Nenu chepthunna kadha, naadhe thappu mari—ekkuva nene expect chesana ani anipinchindhi.',
         ],
-        media: [
-          {
-            type: 'image',
-            url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795431384/Tatto.png',
-            label: '2026 Feb - Tattoo',
-          },
-        ],
+        media: ['i51', 'y5 (15th)'].map(resolveMediaToken),
       },
       { name: 'March', entries: [], media: [] },
       { name: 'April', entries: [], media: [] },
       {
         name: 'May',
         entries: [],
-        media: [
-          {
-            type: 'image',
-            url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795431384/Screenshot_20260509_200632_Instagram.jpg',
-            label: '2026 May - Instagram',
-          },
-        ],
+        media: [],
       },
       { name: 'June', entries: [], media: [] },
       {
@@ -333,42 +286,24 @@ export const TIMELINE_YEARS = [
         entries: [
           'Malli July lo join ayna vere company lo—ante 6 months aithundhi, kani ippudu nenu idhi just okka experience certificate kosam chesthunna. Aa old company lo vallu nenu 15 months work chesinandhuku kanisam 1 year certificate ichina baguntunde ippudu—atleast manchi salary ayna vasthunde nenu teesukunna aa decision ki. Kani aa experience certificate, payslips ivvale kabatti malli fresher ga start cheyalsi vachindhi—adhi kuda just okka 1 year certificate kosam. Fake certificate pedithe manchi salary vasthadhi nenu already work chesinandhuku, kani naku ishtam ledhu fake certificate pettadam.',
         ],
-        media: [],
+        media: ['i57'].map(resolveMediaToken),
       },
       { name: 'August', entries: [], media: [] },
       { name: 'September', entries: [], media: [] },
       {
         name: 'October',
         entries: [],
-        media: [
-          {
-            type: 'image',
-            url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795431381/Green-0.jpg',
-            label: '2026 Oct - Green 0',
-          },
-          {
-            type: 'image',
-            url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795431383/ViratStorySong.jpg',
-            label: '2026 Oct - Virat Story Song',
-          },
-        ],
+        media: ['i37', 'i43', 'i46', 'i54', 'v4', 'y44', 'z1'].map(resolveMediaToken),
       },
-      { name: 'November', entries: [], media: [] },
+      {
+        name: 'November',
+        entries: [],
+        media: ['y2', 'y3', 'y42', 'z2', 'z5'].map(resolveMediaToken),
+      },
       {
         name: 'December',
         entries: [],
-        media: [
-          {
-            type: 'image',
-            url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795431379/VibeDp.jpg',
-            label: '2026 Dec - Vibe DP',
-          },
-          {
-            type: 'image',
-            url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795434662/2026ViratBdy.jpg',
-            label: '2026 Dec - Virat Bdy',
-          },
-        ],
+        media: [],
       },
     ],
     media: [],
@@ -386,55 +321,7 @@ export const CLOSING_THOUGHTS = {
   media: [],
 }
 
-export const EXTRA_IMAGES = [
-  {
-    type: 'image',
-    url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795431385/Screenshot_20260623_172700_Instagram.jpg',
-    label: 'Instagram Screenshot',
-  },
-  {
-    type: 'image',
-    url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795431394/Child-College.jpg',
-    label: 'Child - College',
-  },
-  {
-    type: 'image',
-    url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795434661/DontDeserveStory.jpg',
-    label: 'Dont Deserve Story',
-  },
-  {
-    type: 'image',
-    url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795431373/WaterDp.jpg',
-    label: 'Water DP',
-  },
-  {
-    type: 'image',
-    url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795431373/Saree.jpg',
-    label: 'Saree',
-  },
-  {
-    type: 'image',
-    url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795431374/Green-3.jpg',
-    label: 'Green 3',
-  },
-  {
-    type: 'image',
-    url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795431378/Screenshot_20261025_200430_Instagram.jpg',
-    label: 'Instagram 2026-10-25',
-  },
-  {
-    type: 'image',
-    url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1795431378/IMG_0519.heic',
-    previewUrl:
-      'https://res.cloudinary.com/k71iz0v6/image/upload/f_auto,q_auto/v1795431378/IMG_0519.heic',
-    label: 'IMG_0519',
-  },
-  {
-    type: 'video',
-    url: 'https://res.cloudinary.com/k71iz0v6/video/upload/v1795431416/Miku_em_telusu_ammayilaki_boldu_untayi__._.__sonianaidu__selflove__trending__post__love__raviteja_MP4.mp4',
-    label: 'Saved Reel',
-  },
-]
+export const EXTRA_IMAGES = []
 
 export const POINTS_TO_ELABORATE = [
   'Green color saree happiness.',

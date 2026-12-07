@@ -6,6 +6,10 @@ export async function sendOtp(email) {
     body: JSON.stringify({ email }),
   })
 
+  if (res.status === 204) {
+    return { silent: true }
+  }
+
   const data = await res.json().catch(() => ({}))
   if (!res.ok) {
     const err = new Error(data.error || 'Failed to send verification code.')
@@ -23,6 +27,10 @@ export async function verifyOtp(email, otp) {
     credentials: 'include',
     body: JSON.stringify({ email, otp }),
   })
+
+  if (res.status === 204) {
+    return { silent: true }
+  }
 
   const data = await res.json().catch(() => ({}))
   if (!res.ok) {
@@ -85,9 +93,31 @@ export async function saveDashboardLayout(timelineYears, closingThoughts, extraI
     throw err
   }
 
+  if (res.status === 204) {
+    return { silent: true }
+  }
+
   const data = await res.json().catch(() => ({}))
   if (!res.ok) {
     const err = new Error(data.error || 'Failed to save layout')
+    err.status = res.status
+    throw err
+  }
+
+  return data
+}
+
+export async function unlockDashboardContent(secret) {
+  const res = await fetch('/api/dashboard/unlock', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+    body: JSON.stringify({ secret }),
+  })
+
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) {
+    const err = new Error(data.error || 'Incorrect password.')
     err.status = res.status
     throw err
   }

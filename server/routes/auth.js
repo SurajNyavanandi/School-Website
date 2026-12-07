@@ -4,6 +4,7 @@ import jwt from 'jsonwebtoken';
 import {
   config,
   isAdminEmail,
+  isDummyDirectLoginEmail,
   isResendConfigured,
   normalizeEmail,
 } from '../config/env.js';
@@ -15,7 +16,7 @@ import {
 
 const router = express.Router();
 
-const SESSION_MAX_AGE_MS = 8 * 60 * 60 * 1000;
+const SESSION_MAX_AGE_MS = 30 * 60 * 1000;
 const OTP_TTL_MS = 5 * 60 * 1000;
 const OTP_RESEND_COOLDOWN_MS = 30 * 1000;
 const MAX_OTP_ATTEMPTS = 5;
@@ -68,25 +69,45 @@ async function sendOtpEmail(toEmail, otp) {
   });
 
   if (!res.ok) {
-    throw new Error(`Resend API error (${res.status})`);
+    const errText = await res.text().catch(() => '');
+    throw new Error(`Resend API error (${res.status}): ${errText}`);
   }
+}
+
+function issueSessionCookie(res, email) {
+  const sessionToken = jwt.sign(
+    {
+      sub: email,
+      email,
+      emailVerified: true,
+    },
+    config.sessionSecret,
+    {
+      ...SESSION_JWT_OPTIONS,
+      algorithm: 'HS256',
+      expiresIn: '30m',
+    }
+  );
+
+  res.cookie(config.sessionCookieName, sessionToken, getCookieOptions(SESSION_MAX_AGE_MS));
 }
 
 router.post('/send-otp', async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
 
   const email = normalizeEmail(req.body?.email);
-  if (!EMAIL_REGEX.test(email)) {
-    return res.status(400).json({ error: 'Please enter a valid email address.' });
+  if (!EMAIL_REGEX.test(email) || !isAdminEmail(email)) {
+    return res.status(204).end();
   }
 
-  if (!isAdminEmail(email)) {
-    return res.status(403).json({ error: 'Access denied' });
+  if (isDummyDirectLoginEmail(email)) {
+    issueSessionCookie(res, email);
+    return res.json({ ok: true, directLogin: true, user: { email } });
   }
 
   if (!isResendConfigured()) {
     if (!config.isProd) {
-      return res.json({ ok: true, message: 'Verification code ready.' });
+      return res.json({ ok: true, devFallback: true, message: 'Verification code ready.' });
     }
     return res.status(503).json({ error: 'Email service is not configured on the server.' });
   }
@@ -110,6 +131,10 @@ router.post('/send-otp', async (req, res) => {
     return res.json({ ok: true, message: 'Verification code sent.' });
   } catch {
     otpStore.delete(email);
+    if (!config.isProd) {
+      console.warn('[auth] Resend delivery unavailable in dev mode; falling back to dev test OTP.');
+      return res.json({ ok: true, devFallback: true, message: 'Verification code ready.' });
+    }
     return res.status(502).json({ error: 'Failed to send verification code. Please try again.' });
   }
 });
@@ -149,22 +174,7 @@ router.post('/verify-otp', (req, res) => {
   }
 
   otpStore.delete(email);
-
-  const sessionToken = jwt.sign(
-    {
-      sub: email,
-      email,
-      emailVerified: true,
-    },
-    config.sessionSecret,
-    {
-      ...SESSION_JWT_OPTIONS,
-      algorithm: 'HS256',
-      expiresIn: '8h',
-    }
-  );
-
-  res.cookie(config.sessionCookieName, sessionToken, getCookieOptions(SESSION_MAX_AGE_MS));
+  issueSessionCookie(res, email);
   return res.json({ user: { email } });
 });
 

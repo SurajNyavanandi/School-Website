@@ -6,6 +6,7 @@ import { LoginPage } from './pages/LoginPage'
 import { VerifyOtpPage } from './pages/VerifyOtpPage'
 
 const PENDING_EMAIL_KEY = 'school_pending_admin_email'
+const PENDING_FALLBACK_KEY = 'school_pending_dev_fallback'
 const KNOWN_ROUTES = new Set(['/login', '/verify-otp', '/dashboard'])
 
 function App() {
@@ -13,15 +14,10 @@ function App() {
   const [pendingEmail, setPendingEmail] = useState(
     () => sessionStorage.getItem(PENDING_EMAIL_KEY) || ''
   )
+  const [devFallback, setDevFallback] = useState(
+    () => sessionStorage.getItem(PENDING_FALLBACK_KEY) === '1'
+  )
   const { user, loading, setUser, signOut } = useAuth()
-
-  useEffect(() => {
-    const handlePopState = () => {
-      setPathname(window.location.pathname)
-    }
-    window.addEventListener('popstate', handlePopState)
-    return () => window.removeEventListener('popstate', handlePopState)
-  }, [])
 
   const navigate = useCallback((to, { replace = false } = {}) => {
     if (window.location.pathname === to && !window.location.search) {
@@ -35,14 +31,45 @@ function App() {
     setPathname(to)
   }, [])
 
-  const handleOtpSent = useCallback((email) => {
+  useEffect(() => {
+    const requireFreshAuth = () => {
+      sessionStorage.removeItem(PENDING_EMAIL_KEY)
+      setPendingEmail('')
+      signOut()
+      window.history.replaceState(null, '', '/login')
+      setPathname('/login')
+    }
+
+    const handlePopState = () => {
+      requireFreshAuth()
+    }
+
+    const handlePageShow = (e) => {
+      if (e.persisted) {
+        requireFreshAuth()
+      }
+    }
+
+    window.addEventListener('popstate', handlePopState)
+    window.addEventListener('pageshow', handlePageShow)
+    return () => {
+      window.removeEventListener('popstate', handlePopState)
+      window.removeEventListener('pageshow', handlePageShow)
+    }
+  }, [signOut])
+
+  const handleOtpSent = useCallback((email, isDevFallback = false) => {
     sessionStorage.setItem(PENDING_EMAIL_KEY, email)
+    sessionStorage.setItem(PENDING_FALLBACK_KEY, isDevFallback ? '1' : '0')
     setPendingEmail(email)
+    setDevFallback(isDevFallback)
   }, [])
 
   const handleClearPendingEmail = useCallback(() => {
     sessionStorage.removeItem(PENDING_EMAIL_KEY)
+    sessionStorage.removeItem(PENDING_FALLBACK_KEY)
     setPendingEmail('')
+    setDevFallback(false)
   }, [])
 
   const isKnownRoute = KNOWN_ROUTES.has(pathname)
@@ -72,6 +99,7 @@ function App() {
         loading={loading}
         onNavigate={navigate}
         onOtpSent={handleOtpSent}
+        onDirectLogin={setUser}
       />
     )
   }
@@ -82,6 +110,7 @@ function App() {
         user={user}
         loading={loading}
         pendingEmail={pendingEmail}
+        devFallback={devFallback}
         onVerified={setUser}
         onClearPendingEmail={handleClearPendingEmail}
         onNavigate={navigate}

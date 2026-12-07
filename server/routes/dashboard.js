@@ -1,4 +1,6 @@
+import crypto from 'node:crypto';
 import express from 'express';
+import { config } from '../config/env.js';
 import { getDbStatus } from '../config/db.js';
 import { requireAdmin } from '../middleware/auth.js';
 import { DashboardLayout } from '../models/DashboardLayout.js';
@@ -67,6 +69,27 @@ router.put('/layout', async (req, res) => {
   } catch {
     return res.status(500).json({ error: 'Failed to save layout.' });
   }
+});
+
+router.post('/unlock', (req, res) => {
+  const provided = typeof req.body?.secret === 'string' ? req.body.secret.trim() : '';
+  const expected = config.footerSecret;
+
+  if (!expected) {
+    return res.status(503).json({ error: 'Footer unlock is not configured.' });
+  }
+
+  const providedBuf = Buffer.from(provided, 'utf8');
+  const expectedBuf = Buffer.from(expected, 'utf8');
+  const isValid =
+    providedBuf.length === expectedBuf.length &&
+    crypto.timingSafeEqual(providedBuf, expectedBuf);
+
+  if (!isValid) {
+    return res.status(401).json({ ok: false, error: 'Incorrect password.' });
+  }
+
+  return res.json({ ok: true, unlocked: true });
 });
 
 export default router;

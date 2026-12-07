@@ -19,7 +19,7 @@ app.use((req, res, next) => {
 
 app.use(
   cors({
-    origin: config.clientOrigin,
+    origin: config.clientOrigins,
     credentials: true,
   })
 );
