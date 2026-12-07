@@ -120,7 +120,7 @@ function MediaSlot({
   if (items.length === 0) return null
 
   return (
-    <div className="mt-3 space-y-3">
+    <div className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-3">
       {items.map((item, idx) => {
         const key = `${slotKey(sectionId, entryIndex)}::${idx}`
         const itemNumber = numberMap.get(key)
@@ -128,26 +128,16 @@ function MediaSlot({
         return (
           <div
             key={`${item.url.slice(0, 48)}-${idx}`}
-            className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs"
+            className="overflow-hidden rounded-2xl border border-slate-200/80 bg-[#F5F5F7]/60 shadow-xs"
           >
-            {/* Media Header with Count Badge */}
-            <div className="flex items-center gap-2 border-b border-slate-100 px-3 py-2">
-              <span className="shrink-0 rounded-full bg-[#007AFF] px-2.5 py-0.5 text-[11px] font-bold text-white">
-                #{itemNumber}
-              </span>
-              <p className="truncate text-xs font-medium text-slate-700">{item.label}</p>
-            </div>
-
             {item.type === 'video' ? (
-              <div className="bg-black p-1">
-                <video
-                  src={item.url}
-                  controls
-                  playsInline
-                  preload="metadata"
-                  className="w-full rounded-xl bg-black"
-                />
-              </div>
+              <video
+                src={item.url}
+                controls
+                playsInline
+                preload="metadata"
+                className="aspect-square w-full bg-black object-contain"
+              />
             ) : (
               <button
                 type="button"
@@ -158,10 +148,18 @@ function MediaSlot({
                   src={item.previewUrl || item.url}
                   alt={`#${itemNumber} ${item.label}`}
                   loading="lazy"
-                  className="h-auto w-full object-contain"
+                  className="aspect-square w-full object-cover transition hover:opacity-95"
                 />
               </button>
             )}
+            <div className="flex items-center gap-1.5 border-t border-slate-200/60 bg-white px-2.5 py-1.5">
+              <span className="shrink-0 rounded-full bg-[#007AFF] px-2 py-0.5 text-[10px] font-bold text-white">
+                #{itemNumber}
+              </span>
+              <p className="min-w-0 truncate text-[11px] font-semibold text-slate-700" title={item.label}>
+                {item.label}
+              </p>
+            </div>
           </div>
         )
       })}
@@ -209,13 +207,11 @@ export function DashboardPage({ user, onSignOut, onNavigate }) {
   const [layout, setLayout] = useState(getInitialLayout)
   const [copiedPrompt, setCopiedPrompt] = useState(false)
   const [lightboxItem, setLightboxItem] = useState(null)
-  const [error, setError] = useState('')
   const [signingOut, setSigningOut] = useState(false)
   const [unlocked, setUnlocked] = useState(false)
   const [, setFooterTapCount] = useState(0)
   const [showUnlockModal, setShowUnlockModal] = useState(false)
   const [unlockInput, setUnlockInput] = useState('')
-  const [unlockError, setUnlockError] = useState('')
   const [unlocking, setUnlocking] = useState(false)
   const [expandedFolders, setExpandedFolders] = useState(() =>
     Object.fromEntries(MEDIA_FOLDERS.map((f) => [f.id, true]))
@@ -247,10 +243,9 @@ export function DashboardPage({ user, onSignOut, onNavigate }) {
         if (!active) return
         if (err.status === 401 || err.status === 403) {
           await onSignOut()
-          onNavigate('/login', { replace: true })
+          onNavigate('/', { replace: true })
           return
         }
-        setError('Unable to verify dashboard session.')
       })
 
     return () => {
@@ -327,7 +322,6 @@ export function DashboardPage({ user, onSignOut, onNavigate }) {
       const next = prev + 1
       if (next >= 3) {
         setShowUnlockModal(true)
-        setUnlockError('')
         setUnlockInput('')
         return 0
       }
@@ -339,14 +333,13 @@ export function DashboardPage({ user, onSignOut, onNavigate }) {
     e.preventDefault()
     if (!unlockInput.trim()) return
     setUnlocking(true)
-    setUnlockError('')
     try {
       await unlockDashboardContent(unlockInput)
       setUnlocked(true)
       setShowUnlockModal(false)
       setUnlockInput('')
-    } catch (err) {
-      setUnlockError(err.message || 'Incorrect password.')
+    } catch {
+      // keep silent in UI
     } finally {
       setUnlocking(false)
     }
@@ -355,7 +348,7 @@ export function DashboardPage({ user, onSignOut, onNavigate }) {
   const handleSignOut = async () => {
     setSigningOut(true)
     await onSignOut()
-    onNavigate('/login', { replace: true })
+    onNavigate('/', { replace: true })
   }
 
   const handleCopyPrompt = async () => {
@@ -375,11 +368,22 @@ export function DashboardPage({ user, onSignOut, onNavigate }) {
     }
   }
 
+  useEffect(() => {
+    if (!lightboxItem) return
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') {
+        setLightboxItem(null)
+      }
+    }
+    window.addEventListener('keydown', handleEsc)
+    return () => window.removeEventListener('keydown', handleEsc)
+  }, [lightboxItem])
+
   const initials = (user.email || 'A').slice(0, 2).toUpperCase()
 
   return (
     <PrivacyShield userEmail={user.email}>
-      <div className="min-h-screen bg-[#F5F5F7] pb-12 text-slate-900">
+      <div className="min-h-screen overflow-x-hidden bg-[#F5F5F7] pb-12 text-slate-900">
         {/* Sticky Apple-style Frosted White Header */}
         <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
           <div className="mx-auto flex max-w-md items-center justify-between gap-2 px-4 py-3">
@@ -415,15 +419,6 @@ export function DashboardPage({ user, onSignOut, onNavigate }) {
             </div>
           )}
 
-          {error && (
-            <div
-              role="alert"
-              className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
-            >
-              {error}
-            </div>
-          )}
-
           {/* Single "All" Section Hero */}
           <section className="rounded-3xl bg-linear-to-br from-[#007AFF] to-[#0051D5] p-5 text-white shadow-md shadow-[#007AFF]/20">
             <div className="flex items-center justify-between gap-2">
@@ -440,7 +435,7 @@ export function DashboardPage({ user, onSignOut, onNavigate }) {
           </section>
 
           {/* Horizontal Year & Extra Info Quick-Jump Pills */}
-          <div className="flex gap-2 overflow-x-auto pb-1">
+          <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
             {visibleTimelineYears.map((y) => (
               <button
                 key={y.year}
@@ -792,9 +787,6 @@ export function DashboardPage({ user, onSignOut, onNavigate }) {
                 aria-label="Secret password"
                 className="block w-full rounded-2xl border border-slate-200 bg-[#F5F5F7]/70 px-4 py-2.5 text-sm text-slate-900 focus:border-[#007AFF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#007AFF]/20"
               />
-              {unlockError && (
-                <p className="mt-2 text-xs font-medium text-rose-600">{unlockError}</p>
-              )}
               <div className="mt-3 flex justify-end gap-2">
                 <button
                   type="button"
@@ -815,51 +807,50 @@ export function DashboardPage({ user, onSignOut, onNavigate }) {
           </div>
         )}
 
-        {/* Mobile Image Lightbox */}
+        {/* Full-Screen Image Lightbox */}
         {lightboxItem && (
           <div
             role="dialog"
             aria-modal="true"
-            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-3 backdrop-blur-sm"
             onClick={() => setLightboxItem(null)}
           >
+            <button
+              type="button"
+              onClick={() => setLightboxItem(null)}
+              aria-label="Close image"
+              className="fixed top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-[#007AFF] text-white shadow-lg transition hover:bg-[#0066D6] active:scale-95"
+            >
+              <svg
+                className="h-4.5 w-4.5"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={2.4}
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
+              </svg>
+            </button>
+
             <div
-              className="w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl"
+              className="flex max-h-full max-w-full flex-col items-center justify-center"
               onClick={(e) => e.stopPropagation()}
             >
               <img
                 src={lightboxItem.previewUrl || lightboxItem.url}
                 alt={lightboxItem.label}
-                className="max-h-[70vh] w-full bg-slate-950 object-contain"
+                className="max-h-[88vh] max-w-full rounded-2xl object-contain"
               />
-              <div className="flex items-center justify-between px-4 py-3">
-                <div className="flex min-w-0 items-center gap-2">
-                  {lightboxItem.number && (
-                    <span className="shrink-0 rounded-full bg-[#007AFF] px-2 py-0.5 text-[11px] font-bold text-white">
-                      #{lightboxItem.number}
-                    </span>
-                  )}
-                  <p className="truncate text-xs font-semibold text-slate-800">
-                    {lightboxItem.label}
-                  </p>
-                </div>
-                <div className="flex shrink-0 items-center gap-2">
-                  <a
-                    href={lightboxItem.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="rounded-full bg-[#007AFF]/10 px-3 py-1 text-xs font-semibold text-[#007AFF]"
-                  >
-                    Open
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => setLightboxItem(null)}
-                    className="rounded-full bg-[#007AFF] px-3 py-1 text-xs font-semibold text-white"
-                  >
-                    Close
-                  </button>
-                </div>
+              <div className="mt-3 flex max-w-full items-center gap-2 px-3">
+                {lightboxItem.number && (
+                  <span className="shrink-0 rounded-full bg-[#007AFF] px-2.5 py-0.5 text-[11px] font-bold text-white">
+                    #{lightboxItem.number}
+                  </span>
+                )}
+                <p className="truncate text-xs font-medium text-white/90">
+                  {lightboxItem.label}
+                </p>
               </div>
             </div>
           </div>

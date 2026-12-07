@@ -7,7 +7,7 @@ import { VerifyOtpPage } from './pages/VerifyOtpPage'
 
 const PENDING_EMAIL_KEY = 'school_pending_admin_email'
 const PENDING_FALLBACK_KEY = 'school_pending_dev_fallback'
-const KNOWN_ROUTES = new Set(['/login', '/verify-otp', '/dashboard'])
+const KNOWN_ROUTES = new Set(['/', '/login', '/verify-otp', '/dashboard'])
 
 function App() {
   const [pathname, setPathname] = useState(() => window.location.pathname)
@@ -36,8 +36,8 @@ function App() {
       sessionStorage.removeItem(PENDING_EMAIL_KEY)
       setPendingEmail('')
       signOut()
-      window.history.replaceState(null, '', '/login')
-      setPathname('/login')
+      window.history.replaceState(null, '', '/')
+      setPathname('/')
     }
 
     const handlePopState = () => {
@@ -73,7 +73,7 @@ function App() {
   }, [])
 
   const isKnownRoute = KNOWN_ROUTES.has(pathname)
-  const effectivePath = isKnownRoute ? pathname : user ? '/dashboard' : '/login'
+  const effectivePath = isKnownRoute ? pathname : user ? '/dashboard' : '/'
 
   useEffect(() => {
     if (!loading && !isKnownRoute) {
@@ -92,7 +92,7 @@ function App() {
     )
   }
 
-  if (effectivePath === '/login') {
+  if (effectivePath === '/' || effectivePath === '/login') {
     return (
       <LoginPage
         user={user}

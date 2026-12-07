@@ -1,21 +1,28 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { sendOtp, verifyOtp } from '../services/authService'
+
+const OTP_LENGTH = 4
+
+function maskEmail(email = '') {
+  const [local, domain] = String(email).split('@')
+  if (!local || !domain) return email
+  const prefix = local.slice(0, Math.min(4, local.length))
+  return `${prefix}****@${domain}`
+}
 
 export function VerifyOtpPage({
   user,
   loading,
   pendingEmail,
-  devFallback = false,
   onVerified,
   onClearPendingEmail,
   onNavigate,
 }) {
-  const [otp, setOtp] = useState('')
+  const [digits, setDigits] = useState(() => Array(OTP_LENGTH).fill(''))
   const [submitting, setSubmitting] = useState(false)
   const [resending, setResending] = useState(false)
   const [cooldown, setCooldown] = useState(30)
-  const [error, setError] = useState('')
-  const [info, setInfo] = useState('')
+  const inputRefs = useRef([])
 
   useEffect(() => {
     if (!loading && user) {
@@ -25,7 +32,7 @@ export function VerifyOtpPage({
 
   useEffect(() => {
     if (!loading && !user && !pendingEmail) {
-      onNavigate('/login', { replace: true })
+      onNavigate('/', { replace: true })
     }
   }, [loading, user, pendingEmail, onNavigate])
 
@@ -35,14 +42,66 @@ export function VerifyOtpPage({
     return () => clearTimeout(timer)
   }, [cooldown])
 
+  const handleDigitChange = (idx, rawValue) => {
+    const cleaned = rawValue.replace(/\D/g, '')
+    if (!cleaned) {
+      setDigits((prev) => {
+        const next = [...prev]
+        next[idx] = ''
+        return next
+      })
+      return
+    }
+
+    if (cleaned.length > 1) {
+      const pasted = cleaned.slice(0, OTP_LENGTH).split('')
+      setDigits((prev) => {
+        const next = [...prev]
+        for (let i = 0; i < OTP_LENGTH; i += 1) {
+          if (i >= idx && pasted[i - idx] !== undefined) {
+            next[i] = pasted[i - idx]
+          }
+        }
+        return next
+      })
+      const focusIdx = Math.min(idx + pasted.length, OTP_LENGTH - 1)
+      inputRefs.current[focusIdx]?.focus()
+      return
+    }
+
+    setDigits((prev) => {
+      const next = [...prev]
+      next[idx] = cleaned
+      return next
+    })
+    if (idx < OTP_LENGTH - 1) {
+      inputRefs.current[idx + 1]?.focus()
+    }
+  }
+
+  const handleKeyDown = (idx, e) => {
+    if (e.key === 'Backspace' && !digits[idx] && idx > 0) {
+      inputRefs.current[idx - 1]?.focus()
+    }
+  }
+
+  const handlePaste = (e) => {
+    const text = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, OTP_LENGTH)
+    if (!text) return
+    e.preventDefault()
+    const next = Array(OTP_LENGTH).fill('')
+    for (let i = 0; i < text.length; i += 1) {
+      next[i] = text[i]
+    }
+    setDigits(next)
+    const focusIdx = Math.min(text.length, OTP_LENGTH - 1)
+    inputRefs.current[focusIdx]?.focus()
+  }
+
   const handleVerify = async (e) => {
     e.preventDefault()
-    setError('')
-    setInfo('')
-
-    const cleanOtp = otp.trim()
-    if (!/^\d{6}$/.test(cleanOtp)) {
-      setError('Please enter the 6-digit verification code.')
+    const cleanOtp = digits.join('')
+    if (!/^\d{4}$/.test(cleanOtp)) {
       return
     }
 
@@ -52,31 +111,28 @@ export function VerifyOtpPage({
       onClearPendingEmail()
       onVerified(verifiedUser)
       onNavigate('/dashboard', { replace: true })
-    } catch (err) {
-      setError(err.message || 'Invalid or expired verification code.')
+    } catch {
+      // keep silent in UI
     } finally {
       setSubmitting(false)
     }
   }
 
   const handleResend = async () => {
-    setError('')
-    setInfo('')
     setResending(true)
     try {
       await sendOtp(pendingEmail)
-      setInfo('A new verification code has been sent.')
       setCooldown(30)
-    } catch (err) {
-      setError(err.message || 'Unable to resend verification code.')
+    } catch {
+      // keep silent in UI
     } finally {
       setResending(false)
     }
   }
 
-  const handleChangeEmail = () => {
+  const handleBack = () => {
     onClearPendingEmail()
-    onNavigate('/login', { replace: true })
+    onNavigate('/', { replace: true })
   }
 
   if (!pendingEmail) {
@@ -84,106 +140,74 @@ export function VerifyOtpPage({
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-[#F5F5F7] px-4 py-12 text-slate-900">
-      <div className="w-full max-w-md rounded-3xl border border-slate-200/80 bg-white p-8 shadow-sm">
-        <div className="mb-6 text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#007AFF]/10 text-[#007AFF]">
+    <main className="flex min-h-screen items-center justify-center bg-[#F5F5F7] px-4 py-10 text-slate-900">
+      <div className="w-full max-w-sm rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-7">
+        <div className="mb-4 flex items-center">
+          <button
+            type="button"
+            onClick={handleBack}
+            aria-label="Back"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/80 bg-[#F5F5F7]/70 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 active:scale-95"
+          >
             <svg
-              className="h-6 w-6"
+              className="h-4 w-4"
               fill="none"
               viewBox="0 0 24 24"
-              strokeWidth={1.8}
+              strokeWidth={2}
               stroke="currentColor"
               aria-hidden="true"
             >
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"
+                d="M15.75 19.5 8.25 12l7.5-7.5"
               />
             </svg>
-          </div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Verify OTP</h1>
-          <p className="mt-2 text-sm text-slate-500">
-            {devFallback ? (
-              <>
-                Dev test mode for{' '}
-                <span className="font-medium text-slate-900">{pendingEmail}</span>. Enter your
-                dev verification code.
-              </>
-            ) : (
-              <>
-                Enter the 6-digit code sent to{' '}
-                <span className="font-medium text-slate-900">{pendingEmail}</span>
-              </>
-            )}
-          </p>
+          </button>
         </div>
 
-        {error && (
-          <div
-            role="alert"
-            className="mb-5 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
-          >
-            {error}
-          </div>
-        )}
+        <form onSubmit={handleVerify} className="space-y-5">
+          <p className="text-center text-xs font-medium text-slate-500">
+            4-digit OTP sent to {maskEmail(pendingEmail)}
+          </p>
 
-        {info && (
-          <div
-            role="status"
-            className="mb-5 rounded-2xl border border-[#007AFF]/20 bg-[#007AFF]/10 px-4 py-3 text-sm text-[#0051D5]"
-          >
-            {info}
-          </div>
-        )}
-
-        <form onSubmit={handleVerify} className="space-y-4">
-          <div>
-            <label htmlFor="otp-code" className="block text-sm font-medium text-slate-700">
-              6-Digit Code
-            </label>
-            <input
-              id="otp-code"
-              type="text"
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              maxLength={6}
-              required
-              value={otp}
-              onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
-              placeholder="123456"
-              className="mt-1.5 block w-full rounded-2xl border border-slate-200 bg-[#F5F5F7]/70 px-4 py-3 text-center text-xl font-semibold tracking-[0.4em] text-slate-900 placeholder-slate-400 focus:border-[#007AFF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#007AFF]/20"
-            />
+          <div className="flex justify-center gap-3" onPaste={handlePaste}>
+            {digits.map((digit, idx) => (
+              <input
+                key={idx}
+                ref={(el) => {
+                  inputRefs.current[idx] = el
+                }}
+                type="text"
+                inputMode="numeric"
+                autoComplete={idx === 0 ? 'one-time-code' : 'off'}
+                maxLength={1}
+                aria-label={`Digit ${idx + 1}`}
+                value={digit}
+                onChange={(e) => handleDigitChange(idx, e.target.value)}
+                onKeyDown={(e) => handleKeyDown(idx, e)}
+                className="h-12 w-12 rounded-2xl border border-slate-200 bg-[#F5F5F7]/70 text-center text-lg font-semibold text-slate-900 transition focus:border-[#007AFF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#007AFF]/20"
+              />
+            ))}
           </div>
 
           <button
             type="submit"
             disabled={submitting}
-            className="flex w-full items-center justify-center rounded-2xl bg-[#007AFF] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0066D6] active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40 disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex h-11 w-full items-center justify-center rounded-2xl bg-[#007AFF] px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0066D6] active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {submitting ? 'Verifying...' : 'Verify & Sign In'}
+            {submitting ? '...' : 'Verify'}
           </button>
-        </form>
 
-        <div className="mt-6 flex items-center justify-between text-xs">
           <button
             type="button"
             onClick={handleResend}
             disabled={resending || cooldown > 0}
-            className="font-medium text-[#007AFF] transition hover:text-[#0051D5] disabled:cursor-not-allowed disabled:text-slate-400"
+            className="flex w-full items-center justify-center py-1 text-xs font-medium text-[#007AFF] transition hover:text-[#0051D5] disabled:cursor-not-allowed disabled:text-slate-400"
           >
-            {cooldown > 0 ? `Resend code (${cooldown}s)` : resending ? 'Sending...' : 'Resend code'}
+            {cooldown > 0 ? `Resend OTP (${cooldown}s)` : resending ? '...' : 'Resend OTP'}
           </button>
-
-          <button
-            type="button"
-            onClick={handleChangeEmail}
-            className="font-medium text-slate-500 transition hover:text-slate-800"
-          >
-            Use another email
-          </button>
-        </div>
+        </form>
       </div>
     </main>
   )

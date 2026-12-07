@@ -1,5 +1,10 @@
+const API_BASE = (
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.PROD ? 'https://school-tjs4.onrender.com' : '')
+).replace(/\/$/, '')
+
 export async function sendOtp(email) {
-  const res = await fetch('/api/auth/send-otp', {
+  const res = await fetch(`${API_BASE}/api/auth/send-otp`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     credentials: 'include',
@@ -21,7 +26,7 @@ export async function sendOtp(email) {
 }
 
 export async function verifyOtp(email, otp) {
-  const res = await fetch('/api/auth/verify-otp', {
+  const res = await fetch(`${API_BASE}/api/auth/verify-otp`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     credentials: 'include',
@@ -43,7 +48,7 @@ export async function verifyOtp(email, otp) {
 }
 
 export async function fetchCurrentAdmin() {
-  const res = await fetch('/api/auth/me', {
+  const res = await fetch(`${API_BASE}/api/auth/me`, {
     method: 'GET',
     credentials: 'include',
   })
@@ -61,7 +66,7 @@ export async function fetchCurrentAdmin() {
 }
 
 export async function fetchDashboardData() {
-  const res = await fetch('/api/dashboard', {
+  const res = await fetch(`${API_BASE}/api/dashboard`, {
     method: 'GET',
     credentials: 'include',
   })
@@ -80,7 +85,7 @@ export async function fetchDashboardData() {
 }
 
 export async function saveDashboardLayout(timelineYears, closingThoughts, extraImages = []) {
-  const res = await fetch('/api/dashboard/layout', {
+  const res = await fetch(`${API_BASE}/api/dashboard/layout`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     credentials: 'include',
@@ -108,7 +113,7 @@ export async function saveDashboardLayout(timelineYears, closingThoughts, extraI
 }
 
 export async function unlockDashboardContent(secret) {
-  const res = await fetch('/api/dashboard/unlock', {
+  const res = await fetch(`${API_BASE}/api/dashboard/unlock`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     credentials: 'include',
@@ -126,7 +131,7 @@ export async function unlockDashboardContent(secret) {
 }
 
 export async function logoutAdmin() {
-  await fetch('/api/auth/logout', {
+  await fetch(`${API_BASE}/api/auth/logout`, {
     method: 'POST',
     credentials: 'include',
   })

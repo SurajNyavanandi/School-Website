@@ -3,7 +3,7 @@ import { useEffect } from 'react'
 export function ProtectedRoute({ user, loading, onRedirect, children }) {
   useEffect(() => {
     if (!loading && !user) {
-      onRedirect('/login')
+      onRedirect('/')
     }
   }, [loading, user, onRedirect])
 
