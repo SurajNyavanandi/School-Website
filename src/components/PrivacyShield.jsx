@@ -1,36 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-
-const INACTIVITY_TIMEOUT_MS = 10_000
+import { useEffect } from 'react'
 
 export function PrivacyShield({ userEmail, allowEdit = false, children }) {
-  const [obscured, setObscured] = useState(false)
-  const inactivityTimerRef = useRef(null)
-
-  const resetInactivityTimer = useCallback(() => {
-    if (inactivityTimerRef.current) {
-      clearTimeout(inactivityTimerRef.current)
-    }
-    inactivityTimerRef.current = setTimeout(() => {
-      setObscured(true)
-    }, INACTIVITY_TIMEOUT_MS)
-  }, [])
-
   useEffect(() => {
-    resetInactivityTimer()
-
-    const handleActivity = () => {
-      if (!document.hidden) {
-        resetInactivityTimer()
-      }
-    }
-    const handleVisibility = () => {
-      if (document.hidden) {
-        setObscured(true)
-      }
-    }
-    const handleBlur = () => {
-      setObscured(true)
-    }
+    if (allowEdit) return
     const handleKeyDown = (e) => {
       const key = e.key.toLowerCase()
       const mod = e.ctrlKey || e.metaKey
@@ -42,41 +14,12 @@ export function PrivacyShield({ userEmail, allowEdit = false, children }) {
         (mod && e.shiftKey && ['s', 'i', 'j', 'c', '3', '4', '5'].includes(key))
       ) {
         e.preventDefault()
-        if (
-          e.key === 'PrintScreen' ||
-          (mod && e.shiftKey && ['s', '3', '4', '5'].includes(key))
-        ) {
-          setObscured(true)
-        }
       }
-      handleActivity()
     }
 
-    const activityEvents = ['mousemove', 'mousedown', 'touchstart', 'scroll', 'pointerdown']
-    for (const eventName of activityEvents) {
-      window.addEventListener(eventName, handleActivity, { passive: true })
-    }
-    document.addEventListener('visibilitychange', handleVisibility)
-    window.addEventListener('blur', handleBlur)
     window.addEventListener('keydown', handleKeyDown)
-
-    return () => {
-      if (inactivityTimerRef.current) {
-        clearTimeout(inactivityTimerRef.current)
-      }
-      for (const eventName of activityEvents) {
-        window.removeEventListener(eventName, handleActivity)
-      }
-      document.removeEventListener('visibilitychange', handleVisibility)
-      window.removeEventListener('blur', handleBlur)
-      window.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [resetInactivityTimer])
-
-  const handleResume = () => {
-    setObscured(false)
-    resetInactivityTimer()
-  }
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [allowEdit])
 
   const today = new Date().toLocaleDateString()
   const watermarkText = `${userEmail} · ${today}`
@@ -112,16 +55,6 @@ export function PrivacyShield({ userEmail, allowEdit = false, children }) {
           ))}
         </div>
       </div>
-
-      {/* Minimal Tap to Resume Screen */}
-      {obscured && (
-        <div
-          onClick={handleResume}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#F5F5F7]/98 px-6 text-center backdrop-blur-2xl"
-        >
-          <p className="text-sm font-medium text-slate-600">Tap to resume</p>
-        </div>
-      )}
     </div>
   )
 }

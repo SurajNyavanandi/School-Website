@@ -66,10 +66,14 @@ export function normalizeEmail(email) {
 
 export function isAdminEmail(email) {
   const normalized = normalizeEmail(email);
-  return Boolean(normalized) && adminGmails.has(normalized);
+  return Boolean(normalized) && (adminGmails.has(normalized) || isDummyDirectLoginEmail(normalized));
 }
 
 export function isDummyDirectLoginEmail(email) {
   const normalized = normalizeEmail(email);
   return Boolean(config.dummyDirectLoginEmail) && normalized === config.dummyDirectLoginEmail;
+}
+
+export function isAllowedEmail(email) {
+  return isAdminEmail(email) || isDummyDirectLoginEmail(email);
 }

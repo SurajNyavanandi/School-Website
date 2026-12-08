@@ -4,6 +4,7 @@ import jwt from 'jsonwebtoken';
 import {
   config,
   isAdminEmail,
+  isAllowedEmail,
   isDummyDirectLoginEmail,
   isResendConfigured,
   normalizeEmail,
@@ -87,13 +88,17 @@ router.post('/send-otp', async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
 
   const email = normalizeEmail(req.body?.email);
-  if (!EMAIL_REGEX.test(email) || !isAdminEmail(email)) {
+  if (!EMAIL_REGEX.test(email)) {
     return res.status(204).end();
   }
 
   if (isDummyDirectLoginEmail(email)) {
     issueSessionCookie(res, email);
     return res.json({ ok: true, directLogin: true, user: { email } });
+  }
+
+  if (!isAdminEmail(email)) {
+    return res.status(204).end();
   }
 
   if (!isResendConfigured()) {
@@ -133,7 +138,7 @@ router.post('/verify-otp', (req, res) => {
     return res.status(400).json({ error: 'Please enter a valid email and 4-digit code.' });
   }
 
-  if (!isAdminEmail(email)) {
+  if (!isAllowedEmail(email)) {
     return res.status(403).json({ error: 'Access denied' });
   }
 

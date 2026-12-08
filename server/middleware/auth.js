@@ -1,6 +1,6 @@
 import cookie from 'cookie';
 import jwt from 'jsonwebtoken';
-import { config, isAdminEmail, normalizeEmail } from '../config/env.js';
+import { config, isAllowedEmail, normalizeEmail } from '../config/env.js';
 
 export const SESSION_JWT_OPTIONS = {
   issuer: 'school-admin',
@@ -39,7 +39,7 @@ export function requireAdmin(req, res, next) {
     });
 
     const email = normalizeEmail(payload.email);
-    if (!payload.emailVerified || !isAdminEmail(email)) {
+    if (!payload.emailVerified || !isAllowedEmail(email)) {
       return res.status(403).json({ error: 'Access denied' });
     }
 

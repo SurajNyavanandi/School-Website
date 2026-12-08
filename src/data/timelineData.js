@@ -1,19 +1,20 @@
 import { resolveMediaToken } from './mediaFolders.js'
 
 export const STORY_HEADER = {
-  greeting: 'Jai Shree Rama Om Namah Shivaya-26',
+  greeting: '26',
   intro:
-    'Shivani, nenu ninnu edho impress cheyyadaniko ledha idhi oka proposal lantidho aithe kadhu, motham chadhuvu. Anni manam plan chesinattu jarigithe, life entha baguntundho kadha. Kani anni anukunnadhi anukunnattu jarigithe, adhi life endhuku avthundhi kadha Shivani? Istamtho cheppali anukunna, kani ila cheppalsi vasthundhi ani eppudu expect cheyaledhu.',
+    'Ninnu impress cheyyadaniko leka proposal lantidhi iythey kadhu. Anni manam anukunnattu jarigithe adhi life endhuku iythadhi kadha, cheppu? Anni anukunnattu jarigithe life nijanga baaguntadhi kadha.',
 }
 
 export const TIMELINE_YEARS = [
   {
-    year: '1999',
+    year: '-',
     entries: [],
     months: [
       {
         name: 'July',
-        entries: [],
+        mediaFirst: true,
+        entries: ['Chinnapudu kuda green ye ?'],
         media: ['i38'].map(resolveMediaToken),
       },
     ],
@@ -22,55 +23,106 @@ export const TIMELINE_YEARS = [
   {
     year: '2015',
     entries: [
-      'Naku eppatiki artham kani vishayam okkati undhi. 2015 time lo Ajay Badabhemgal, Pranay Muchukoor idharu vachi, "Arey, Shivani maku relative avthadhi, thana side kuda vellaku" annaru. Nijame, vallu unna place lo nenu unna adhe cheptha anuko. Kani na doubt entante... naku nuvvante ishtam ani vallaki nenu cheppakundane ela telisindhi? Asalu vallaki telisina vishayam niku endhuku teliyaledhu? Appatlo nenu vallatho cover chesthu, "Nen endhuku veltha ra thana side ki" ani anesevadini.',
-      'Appudu school ki velletappudu, me inti dhaggara oka green color kirana shop undedhi (ippudu adhi house lo kalipesaru, kani inka akkada koncham anavallu unnayi). Nuvvu me inti nundi vasthav ani, akkada nee kosam enni days nundi wait chesevadino nake teliyadhu. Edho chinna mata kalapali ani anthe... akkada chala time pass chesevadini. Kani nuvvemo edho cycle racing ki vellinattu antha speed ga vellipoyedhanivi.',
-      'Kani okaroju Rupesh sir ochi, "Arey, ammailaki bhayam avthundhi anta, vallatho koncham dhaggariga undi todu vellandi" annadu kadha. Aa roju aithe nenu literally gallo thelipoyanu! "Devudu unnadu ra!" ani gattiga fix ayyanu hahaha. Adhi 2015 ayna, 2026 ayna... crush crush ye!',
-      '2015 lo inko vishayam entante... appatlo TV lo Shree Ramudi serial telecast ayyedi. Exact ga adhe time ki, Telugu text book lo kuda Shree Ramudi gurinchi kandalu undevi kadha... Balakanda, Yuddhakanda ani. Atu serial lo ravadam, adhe time lo itu book lo kuda undadam valla, akkada baga connect ayya Shiva. Aa lessons class lo andharu chadhivaru, kani nenu matram endhuku antha gattiga connect ayyanu ante... dhaniki na dhaggara reason ledhu Shiva.',
+      '2015 mundhu ekkada nunchi start cheyyalo ardham avvatledu. First, na DP lo Sri Ramudu untadu. Daniki reason enti ante, appudu manam 10th Telugu textbook lo Sri Ramayanam chaduvuthunna time adhi.',
+      'Aa time lo ne "Janaki Ramudu" ani maa TV lo telecast ayyedhi. Okkey time lo atu school lo Sri Ramuni gurinchi chadavadam, itu TV lo telecast avvadam... so akkada ala teliyakundane Sri Ramuniki connect ayyanu anipinchindhi.',
+      'Aaroju Telugu textbook lo Sri Ramuni gurinchi undakapothe, asalu ee DP undakapothunde. Aina bagundhi kadha, DP Sri Ramuni dhi. Andhuke asalu aa DP ni change cheyyali anna thought kuda radhu. Edho express cheyyaleni connection adhi.',
+    ],
+    months: [
+      {
+        name: 'Waiting at Green Shop',
+        entries: [
+          'Mee intiki mundhu oka green colour kirana shop undedhi. Ippatiki undhi, kaakapothe vallu intlo kalipesaru renovation chesaru. Ippudu koncham kanipisthundhi, aa shop inka green colour lone undhi.',
+          'Akkada time pass chesthu undevadini, nitho matladali ani. Nuvvu mee inti nunchi start ayina tharvatha nenu start ayyevadini. Kani nuvvu emo cycle race unnattu velpothunde school ki. Raaiiii... ani velpothunde morning school ki velle time lo 🙂',
+          'Kani edho matladali ani, edho conversation start cheyyali ani untundhe.',
+          'Iga elago na anthata nene em matladalekapoyanu. Kani okaroju Rupesh sir class ki vachi, "Arey, koncham valla venta vellandi night time lo class ayipoyaka" ani cheppinappudu, nenu aithe gallo thelinattu unde. Aa time lo asalu vere feel adhi. Crush ante crush yee.....',
+          'Okaroju Ajay Bheemgal break time lo katta paina kurchuntunde. Aa time lo vadiki em anipinchindho emo kani, vadu natho joke ga annadu, "Arey Shivani maaku relative iythadhi, thana side kuda vellaku" ani annadu. Vaadi place lo nenu unna adhe maata chepthunde anuko.',
+          'Malli tharvatha konni days ayyaka Pranay gadu, Muchkoor vadu kuda same idhe maata annadu. "Arey Shivani maaku relative iythadhi, thana side kuda vellaku" ani. Valla place lo nenu unna nenu kuda adhe maata chepthunde, aa place lo relative unte.',
+          'Vallu ala ante nenu bayataki chepthunde, "Arey nenu endhuku ra thana side ki veltha" ani. Kani lopala anukuntunde, "Arey nenu em cheppakapoyina meeku ela artham avthundhi ra, kani niku endhuku artham kaatledho" ani lopala anukuntunde nenu appudu.',
+        ],
+        media: [],
+      },
     ],
     media: [],
   },
   {
     year: '2016',
-    entries: [
-      'Ee photo gurthundha? Appudu school nundi Basara tour ki vellinam, vere vere bus lalo. Sarangapur lo nuvvu adukuntu kindha paddav, edichav... aa place idhey. Aa visuals inka na mind lo alage thiruguthunnayi.',
-      "Iga last Social exam aipoindhi. Last exam roju nuvvu, nee inko friend kalisi exam rasi me inti side naduchukuntu velthunnaru. Nuvvu natho matladatam adhey last roju. Aa roje nee number adugudham anukunna, kani appudu dhairyam lekunde (ante, eppudu kuda ledhu anuko). So, first time nee number adagatam ala miss ayyindhi. Kani nijam cheppalante, aa roju nuvvu number ichi unte, eeroju ee 'active.now' lani chuskuntu kurchune paristhithi undedhi kadhemo.",
+    entries: [],
+    months: [
+      {
+        name: 'Basara Tour – Sarangapur Hanuman Temple',
+        mediaFirst: true,
+        entries: [
+          'Ee photo gurthundha? Appudu manam Basara tour ki velli vasthunnappudu okasari Sarangapur Hanuman Temple daggara aaginam. Akkada garden undedhi. Idhe aa place. Naaku inka gurthu undhi, nuvvu aroju aadukuntu kindha paddav, edchav.',
+          'Gurthuku vachindha?',
+        ],
+        media: ['i55'].map(resolveMediaToken),
+      },
+      {
+        name: 'Last Day Seeing Her With Her Friend',
+        entries: [
+          'Iga final exams emo vere centres kadha. Last Social exam roju nuvvu inko friend tho kuda unnav. Inko ammayi undedhi kadha Swetha tho paatu, thana peru gurthuledu. Kani thanatho paatu last Social exam ayyaka naduchukuntu vasthunnav.',
+          'Iga aa roju anukunna, nee number adugudham ani. Kani adagalekapoyanu. Adhe first time nee number kosam try cheyyadam.',
+        ],
+        media: [],
+      },
+      {
+        name: 'Same Marks – Same Photo',
+        mediaFirst: true,
+        entries: [
+          {
+            text: 'Result chudu, iddariki same marks. Hahahaha! Malli adhi kuda chala vere vallaki same marks vachina, pakkapakkana photo ravatam bagundhi kadha. Andhuke antunna, crush ante crush yee ani......... Hahahaha.',
+            media: ['i52'].map(resolveMediaToken),
+          },
+        ],
+        media: ['i4', 'i16'].map(resolveMediaToken),
+      },
     ],
-    media: ['i4', 'i16', 'i52', 'i55', 'y56', 'y57'].map(resolveMediaToken),
+    media: [],
   },
   {
     year: '2017',
+    subtitle: '2nd Time Nee Number Kosam Try Cheyyadam',
     entries: [
-      "2017 lo second time nee number kosam school Bhargav ki call chesa. Vadini nee number adugudham ani kani... call chesina kani, iga dhairyam saripole. So, iga edho soodhi matladi malli call cut chesina. Kani, aa time lo adgakapovadame manchidhi ayyindhi, lekunte ee 'active now' lu undaka pothunde kadha!",
+      '2017 lo 2nd time nee number kosam try chesanu. Mana school Bhargav ki call chesa, nee number adugudham ani.',
+      'Call chesi adugudham ani anukunna, "Arey, Shivani number unte ivvu ra" ani. Kani adagaledhu. Antha dhairyam lekunde appudu. Ante eppudu kuda ledhu anuko, aa "number adige dhairyam".',
+      'Kani okkavela aa roju number adigi unte, ee ActiveNow lu undakapothunde.',
     ],
     media: [],
   },
   {
     year: '2018',
+    subtitle: '3rd Time Nee Number Kosam Try Cheyyadam',
     entries: [
-      "Inter exams center lo nee number kosam try cheyadam idhi 3rd time. Exam center lo na pakkana vere ammayi kurchundhi, kani paina floor lo Puranipet Swetha (thanu kuda same exam center, SR college) ni meet ayya. Nenu asalu ammailatho peddhaga matladanu, kani direct ga number adigithe nee number ivvadhu ani, mundhu okasari 'Hi' ani cheppi edho matladina.",
-      'Tarvatha last exam day roju thana number adigina—na life lo first time oka ammayi number adagatam, adhi kuda NEE NUMBER KOSAME. "Atleast thana number adigithe, tarvatha melliga nee number isthadhi" anna oke oka reason tho thanani number adiganu. Adigettapudu naku literally pack aipoyindhi, emantadho ani. Kani number rasichindhi.',
-      'Number ichaka, holidays lo oka rendu rojulu just normal ga "Hi, em chesthunnav, thinnava" ani message chesi, 3rd day direct ga "Naku Shivani number kavali" ani adigesa. Anthe... inka thanu reply iyyaledhu.',
-      'Naku ippatiki artham kani vishayam entante... nenu nee number adigina vishayam thanu niku cheppindho ledho naku teliyadhu. Kani, ee madhya boys get-together ainappudu telisindhi entante... thanu ee vishayanni class boys ki (Swetha valla relative Bharath SP unnadu kadha, vadiki) cheppindhi.',
-      'Nenu nee number adigithe, okavela cheppalante niku cheppali, ledha silent ga undali. Kani ila vere vallaki endhuku cheppindho naku artham kaledhu. Aa get-together lo Bharath gadu nannu "Emtra, Shivani number aduguthunnav anta?" ani adigevadiki naku chala badha anipinchindhi.',
-      'Nenu em thappu cheyanu kadha? Nenu adigindhi nee number, just nee number kosame thanani message chesa. Isthe isthadhi, ledhante ledhu. Dhaaniki class vallandhariki cheppadam endhuku? Adhi kuda 2018 lo shop lo unnappudu jarigina dhaniki...',
+      '2018 lo 3rd time nee number kosam try chesanu. Inter exams jarige time lo, mana school Puranipet Swetha kuda adhe same exam center. Tanu 3rd floor, nenu 2nd floor.',
+      'Tanani chusina first roje adugudham ani anukunna, "nee number adugudham" ani. Kani direct ga adagalekapoyanu. Okka 2 days exam time lo "Hi" ani cheppanu exam center lo.',
+      'Iga last exam roju, etla ayithe atla ayindhi ani tana number adiganu. Tarvatha nee number adigochu ani, tana number ayithe ichindhi. Kani chepthunna kadha, pack ayipoyindhi naku ayithe, tanani number adigetappudu. Kani adhi yeppatiki gurthuundipothadhi ne kosam number adgadam.',
+      'So Swetha number ichindhi kadha, tarvatha holidays lo okka 2 days ki "Hi, thinnava?" (Naaku eppatiki vachinavey mudu messages Hi, Thinnava, Em chesthunnav) ani message chesi, tarvatha tanani adiganu "nee number kavali" ani. Tanu aa message chusi reply kuda ivvaledhu. Nenu nee number adigina vishayam niku cheppindho ledho naku telidhu.',
+      'Tarvatha memu okkasari get together chesukunnam, only boys ye, Limbadri Gutta paina. Appudu aa Bharath gadu natho annadu, "Arey, Shivani number adiginav ata" ani. Vadiki Swetha cheppindhi, vallu relatives anta ah Swetha, Bharath gadu.',
+      'Nenu adigindhi nee number. Chepthe niku cheppali, lekunte ledhu. Kani vadiki cheppadam ento naku asalu ardham kaledhu.',
     ],
     media: [],
   },
   {
     year: '2019',
-    entries: [],
+    entries: [
+      'Naaku ayithe em gurthuledhu 🙃',
+      'Ee video ki mundhu asalu na life lo cricket betting ane item na life lo lekunde.',
+      'Ee video tisina tharvatha start ayindhi aa bad habit cricket betting.',
+      'Kani appatlo movies side vellali ani chala undhi. Kani aa cricket betting valla asalu inka eppatiki kuda okka video kuda upload cheyyalekapoya ante dhaniki reason aa cricket betting ye.',
+    ],
     media: [],
   },
   {
     year: '2020',
     entries: [
-      'Kani asalu highlight entante, appatlo nenu kotha Instagram account create chesina. (Pathadhi okati undedhi, adhi na friend gadu delete chesadu, aa story tarvatha cheptha). Asalu aa kotha Insta account create chesindhe NEE KOSAM.',
-      "Andhulo nenu create chesina actual username 'VIRAT.TOddeM'. Endhuku ala pettukunnano telusa? Nee actual peru 'Oddem Shivani' kadha... nee username ki, nee inti peruki (Oddem) exact ga match avvali ani, aa letters ki sync ayyela pettukunna. Aa 'TOddeM' (TOM) anedhaniki actual reason nuvve. Na username ni ala set cheyadaniki nenu entha research chesano nake telusu. Kani nijam cheppu... peru matram bagundhi kadha?",
+      'Asalu nenu Instagram create chesindhe nee kosam. Andhuke na username VI**T.Tod*M shi**ni. Aa username kosam entha research chesano naake telusu. Kani dhani meaning niku 2026 lo cheppalsi vachindhi.',
     ],
     months: [
       {
-        name: 'November',
-        entries: [],
+        name: 'November – Limbadri Jathra',
+        entries: [
+          'Ee photo teeyadaniki entha risk tiskunnano naake telusu. Kani nuvvu emo naaku em gurthuledhu antav.',
+        ],
         media: ['i31'].map(resolveMediaToken),
       },
     ],
@@ -82,29 +134,54 @@ export const TIMELINE_YEARS = [
     months: [
       {
         name: 'January',
-        entries: [],
-        media: ['y25 (12th)', 'y26 (12th)', 'y48 (12th)'].map(resolveMediaToken),
+        mediaFirst: true,
+        entries: [
+          'Intha kante direct ga nenu ela cheppanu cheppu? Close Friends lo add chesi mari ee story pettina, kanisam reply kuda ivvaledhu.',
+          'Nuvvu Bathukamma ki maa village ki vachavu ane kada ee story pettindhi. Aa roju nuvvu maa village ki vachav ani nee kosame ee story pettindhi.',
+        ],
+        media: ['y26 (12th)'].map(resolveMediaToken),
       },
       {
-        name: 'March',
+        name: 'October – Srivalli Story',
         entries: [],
-        media: ['y23 (16th)', 'y24 (16th)', 'y46'].map(resolveMediaToken),
-      },
-      {
-        name: 'October',
-        entries: [],
-        media: ['y20 (13th)', 'y21 (14th)', 'y28 (23rd)', 'y47', 'y50 (14th)'].map(resolveMediaToken),
+        media: ['y20 (13th)', 'y21 (14th)', 'y28 (23rd)'].map(resolveMediaToken),
       },
     ],
     media: [],
   },
   {
     year: '2022',
-    entries: [
-      'Nuvvu reply ichav, "Nuvvu aa college?" ani. Nuvvu aa message endhuku chesavo naku telusu, dhaniki reason kuda nenu ichina expectation ye ani naku telusu... lekunte nee nundi aa message kuda rakapothunde.',
-      'Tarvatha nenu niku enni reels pampano, enni share chesano... nuvvu just react aithe chalu ani anukunevadini. Kani nuvvemo kanisam okka reel kuda pampaledhu. Kani okka reel pampav... dhani meaning naku 2022 lo artham kaledhu, ippudu 2026 lo artham ayyindhi hahaha.',
-    ],
+    entries: [],
     months: [
+      {
+        name: 'Pawan Chat',
+        mediaFirst: true,
+        entries: [
+          'Okkasari maa friend gaadu endhuko emo, vaadu naa following list motham check chesadu. Maximum anni check chesadu. Nee profile ni kuda adigadu. Nenu relative ani cheppina.',
+        ],
+        media: [
+          {
+            type: 'image',
+            filename: 'pawan1.jpg',
+            url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1796725844/pawan1.jpg',
+            label: 'pawan1',
+          },
+          {
+            type: 'image',
+            filename: 'pawan2.jpg',
+            url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1796725844/pawan2.jpg',
+            label: 'pawan2',
+          },
+        ],
+      },
+      {
+        name: 'Reels',
+        entries: [
+          'Enni reels share chesanu cheppu. Kani nuvvu aa reel pampinav ga, aa reel meaning naaku nijam cheppali ante 2026 lo artham ayindhi. Appati varaku adhi just normal reel ane anukunna.',
+          'Aa okko reel pampadaniki correct content kosam wait chesthunde, niku pampadaniki.',
+        ],
+        media: [],
+      },
       {
         name: 'September',
         entries: [],
@@ -115,20 +192,44 @@ export const TIMELINE_YEARS = [
   },
   {
     year: '2023',
-    entries: [
-      'Naku job vachindhi. Kani akkada generally 3 months training untadhi, prathi batch ki starting nundi batch aipoye dhaka okkare trainer untaru. So, aa trainer ki evaru enti anedhi clear ga telusthadhi. Kani ma batch ki matram 3 months ending time lo—ante last 2 weeks lo—ma trainer change ayyaru (general ga ala change avvaru). Aa last 2 weeks lo vachina kotha trainer perspective lo nenu padalekapoyanu.',
-      'Anni set ayyayi anna time lo, naku em cheyalo artham kaledhu. Almost aa time ke nenu already cricket betting lo oka 2 lakhs varaku loss lo unna. (Overall ga ippatidhaka oka 3.5 lakhs pogottukunna... B.Tech lo naku unna oke okka bad habit idhi. Dhani valle na life anedhi life lekunda undipoindhi. Asalu betting anedhi lekunte na life ye vere undedhi). Naku telusu aa job entha important oo, kani akkada em cheyaleni situation.',
-    ],
+    entries: [],
     months: [
       {
-        name: 'March',
-        entries: [],
+        name: 'March – Pranathi',
+        entries: ['Pranathi.'],
         media: ['i36', 'r36', 'r37', 'r38', 'r39'].map(resolveMediaToken),
       },
       {
-        name: 'April',
+        name: 'April – Crush Reel',
         entries: [
-          'Chudu, igo nenu ye date roju ee reel niku pampudham ani save chesukunna... kani nenu eppudu pampina cheppu? Jan 2025 lo pampina. Naku emanna saradhana cheppu, antha late cheyadaniki?',
+          {
+            text: 'Idhi chudu, nenu eppudu save cheskunnaano ee reel.',
+            media: [
+              {
+                type: 'image',
+                filename: 'virat1.jpg',
+                url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1796725843/virat1.jpg',
+                label: 'virat1',
+              },
+              {
+                type: 'image',
+                filename: 'virat2.jpg',
+                url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1796725843/virat2.jpg',
+                label: 'virat2',
+              },
+              {
+                type: 'image',
+                filename: 'virat3.jpg',
+                url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1796725843/virat3.jpg',
+                label: 'virat3',
+              },
+            ],
+          },
+          'Kani naaku em anna saradhana cheppu, late cheyyadaniki naaku em vasthadhi cheppu ee video na mobile lo unchukovadaniki?',
+          'Aa roju nundi nenu just okka moment dorakakupothundha, aa reel share cheyyadaniki ani wait chesthunde. Okka moment, okkey okka moment dorakunda pothadha ani cheppu.',
+          'Ante nenu just edho konni personal reels Kohli ki pampisthunde, life ki relate ayyevi leka ila personal vi.',
+          'Just imagine chesko, nenu entha wait chesthunnano aa reel niku share cheyyadaniki.',
+          'Nenu aa crush reel save cheskunnadhi 2023 April lo, kani nenu niku pampindhi 2025 January lo. Kavali ante date chudu, April 2023 lo undhi nene Virat ki share chesindhi.',
         ],
         media: ['v1'].map(resolveMediaToken),
       },
@@ -154,43 +255,87 @@ export const TIMELINE_YEARS = [
       },
       {
         name: 'October',
-        entries: [],
-        media: ['i21', 'v2', 'v3', 'y15 (22nd)', 'y17 (23rd)', 'y18 (23rd)', 'y35 (23rd)'].map(
+        mediaFirst: true,
+        entries: [
+          'assalu post ye pettani nenu post endhuku chesanu nv vachinav aney kadha andhukey ? (Question mark pettina post lo Happy? ani)',
+        ],
+        media: ['i21', 'v2', 'v3', 'y15 (22nd)', 'y35 (23rd)'].map(
           resolveMediaToken
         ),
       },
       {
-        name: 'November',
-        entries: [],
-        media: ['i12', 'i25'].map(resolveMediaToken),
+        name: 'November – ActiveNow Timings',
+        mediaFirst: true,
+        entries: [
+          {
+            text: 'Nenu actual ga ee ActiveNow lu observe cheyyadam November lo start chesa. Appudu idhigo screenshots, nenu timings note chesukunevadini. Ala start ayindhi.',
+            media: ['i25'].map(resolveMediaToken),
+          },
+          {
+            text: 'Ee reel ki nee like untadhi choodu. Malli nuvvu single ga unnava ledha kuda telusukovali kadha.',
+            media: ['i12'].map(resolveMediaToken),
+          },
+        ],
+        media: [
+          {
+            type: 'image',
+            filename: 'active1.jpg',
+            url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1796725843/active1.jpg',
+            label: 'active1',
+          },
+          {
+            type: 'image',
+            filename: 'active2.jpg',
+            url: 'https://res.cloudinary.com/k71iz0v6/image/upload/v1796725843/active2.jpg',
+            label: 'active2',
+          },
+        ],
       },
       {
         name: 'December',
         entries: [],
         media: ['i15'].map(resolveMediaToken),
       },
+      {
+        name: 'November 2023 – September 2024',
+        largeTitle: true,
+        entries: [
+          '11 months online lo course teeskunna. Andhuke nenu "Wait for few days" ani bio lo petti, appudu Instagram deactivate chesa.',
+          {
+            text: 'Kani profile matram daily chusthunde.',
+            media: ['i8'].map(resolveMediaToken),
+          },
+          'October 26th roju job ani call vachindhi.',
+          'November 15th – February 15th (first 3 months intern ani annaru).',
+          'February 15th, 2025 – February 15th, 2027 (2 years bond ani annaru).',
+          'So, internship ayipoyina tarvatha aa crush reel pampidham ani anukunna.',
+        ],
+        media: [],
+      },
     ],
     media: ['i1', 'i3', 'i20'].map(resolveMediaToken),
   },
   {
     year: '2024',
-    entries: ['October lo job ravadam...'],
+    entries: [],
     months: [
       {
-        name: 'December',
-        entries: [],
-        media: ['i18'].map(resolveMediaToken),
+        name: 'December – Chennai Friend',
+        entries: [
+          {
+            text: 'Veedu Chennai friend, veediki chepthunde. Aa time lo memu iddaram course prepare avthunde.',
+            media: ['i18'].map(resolveMediaToken),
+          },
+        ],
+        media: [],
       },
     ],
-    media: ['i8'].map(resolveMediaToken),
+    media: [],
   },
   {
     year: '2025',
-    entries: [
-      'Nee internship aipogane niku propose cheyadam.',
-      "Asalu eppudu okka post kuda cheyani nuvvu, exact ga 'Shree Rama Navami' roje post cheyadam.",
-      'Exact ga nee birthday roje (25th July) aa movie release avvadam.',
-    ],
+    subtitle: 'Propose',
+    entries: [],
     months: [
       {
         name: 'January',
@@ -199,163 +344,18 @@ export const TIMELINE_YEARS = [
         ],
         media: ['i10', 'r22'].map(resolveMediaToken),
       },
-      { name: 'February', entries: [], media: [] },
-      { name: 'March', entries: [], media: ['i14'].map(resolveMediaToken) },
-      {
-        name: 'April',
-        entries: [],
-        media: [
-          'i2', 'i13', 'i17', 'i22', 'i24', 'i26', 'i27', 'i41',
-          'y14', 'y16 (6th)', 'y53 (6th)', 'y54 (7th)', 'y55 (8th)',
-        ].map(resolveMediaToken),
-      },
-      { name: 'May', entries: [], media: [] },
-      { name: 'June', entries: [], media: ['y11', 'i44'].map(resolveMediaToken) },
-      {
-        name: 'July',
-        entries: [
-          "Asalu nenu movies chudanu, kani endhuku chusano nake teliyadhu—endhuko aa '8 Vasantalu' movie chusanu. Kani chepthunna kadha, asalu nenu vere level lo connect ayyanu, nannu nenu chusukunnattu unde aa movie lo. Ala username lo peru ni add chesukovadam, malli aa one-side ga undadam, malli last lo aa letter aithe vere level asalu! Ante, naku kuda alage cheppalani undhi, kani cheppalenu kadha... andhukey \"8 Vasantalu movie chudu\" ani cheppina.",
-        ],
-        media: ['r24', 'y10', 'y12', 'y13', 'y29', 'y34', 'y51 (11th)'].map(resolveMediaToken),
-      },
-      { name: 'August', entries: [], media: ['i33', 'i48'].map(resolveMediaToken) },
-      {
-        name: 'September',
-        entries: [
-          'Nuvvu Dussehra ki mundhu Jagtial ki vachinav kadha. Nenu aa roju mundhu varaku ninnu just school friend, crush lagane chusanu. Kani me bava valla inti dhaggara ma friend gadu me bava valla intiki pakkake untadu. Vadu just chepthadu, "Arey, me school friend vachindhi ra" ani (ante vadiki just okkate school ani matrame telusu). Kani nuvvu doctor ayna tarwatha chepthunna kadha, valla illu me bava valla intiki pakkane ani... so vadu tarwatha cheppindu nuvvu vellinaka, "Arey, me school friend vachindhi ra" ani. Aa roju vadu cheppindu, "Arey, last week me school friend vachindhi" ani. Nenu adigina, "Thanu ippudu ikkade undha?" ani, kani vadu cheppindu, "Vellipoindhi" ani. Kani aa roju vadu okka mata cheppindu—nuvvu me bava valliki cheppi untav ga nuvvu so-and-so doctor ani, so aa roju vadu nee range cheppindu, "So-and-so package" ani. Adhi nijamo kadho naku teliyadhu, kani nenu iga aa roju nundi eeroju varaku okkate decide ayya: asalu nee range veru. Veru ante veru anthe. Nenu aa roju message chesindhi kuda andhukey—asalu "Nee range veru, idhi asalu work out avvadhu, ee active now lu iga eerojutho appedham" ani chepdham ani fix ayya. Edhi aithe adhi ayyindhi ani nenu niku aa roju message pettindhi kuda andhukey. Kani nuvvu emo message chesthe nalugu rojulaki reply isthav. Edhi aithe adhi ayyindhi, ayna sare chepdham ani anukunna—"Nee range veru, asalu idhi workout kadhu, dinni ikkaditho apedham" ani. Kani nuvvu emo malli nalugu rojulaki reply isthav. Kani artham aithale—nuvvu emo green saree pettukoni \'vibe\' ani petkunnav. Naku emo em chesthunnano nake artham aithaledhu. Nenu cheppali ani anukunnadhi okkati ("Nee range veru, asalu idhi workout kadhu, dinni ikkaditho apedham" ani), kani nuvvu malli aa green saree lo DP petti \'vibe\' ani pette sariki naku em artham aithaledhu. Poni nuvvu emanna message chesthava? Ela chepdham ante ("Nee range veru, asalu idhi workout kadhu, dinni ikkaditho apedham" ani), kani nee side nundi asalu message ye radhu.',
-        ],
-        media: ['i5', 'i28', 'i30', 'y8 (20th)', 'y58'].map(resolveMediaToken),
-      },
-      { name: 'October', entries: [], media: ['i35', 'r25'].map(resolveMediaToken) },
-      {
-        name: 'November',
-        entries: [
-          'Nenu aa notes lo songs pettindhi—atleast nenu aa notes lo songs pedithe ayna, atleast na birthday roju ayna message chesthav. So, aa roju ayna ee vishayam chepdham ani fix ayya ("Nee range veru, asalu idhi workout kadhu, dinni ikkaditho apedham" ani). Nenu aa November time lo notes lo songs pettina oke okka intention idhey—atleast nuvvu birthday roju wish chesthe ee vishayam chepdham ani.',
-        ],
-        media: ['y6', 'y9', 'y52', 'z3', 'z4'].map(resolveMediaToken),
-      },
-      {
-        name: 'December',
-        entries: [
-          'So now 2025 Dec 11th... just imagine chesuko. Asalu okkokaroju nuvvu active loki radaniki nenu evening 6 nundi wait chesina. Nuvvu okkosari night 10:30 ki kuda vasthunde. Ayna kani naku nee medha 1% kuda kopam rale. Kani first time nenu aa roju nee nundi just okka wish expect chesina. Almost aa roju asalu mind motham blank aipoindhi, asalu em chesthunnano nake artham kale. Anukunna... asalu okka wish kosam pichi pichi vadila wait chesina. Chepthunna kadha, aa roju asalu \'out of control\' ante ela untadho first time experience chesina. Just imagine chesuko Shivani... nenu Goa lo unna, functions ki attend ayna, bike medha unna, office time lo unna... nenu nee roju antha sepu wait chesthunde na ledha? Alantidhi, nee nundi just okka birthday wish kosam antha pichodini aipotha ani nene asalu anukoledhu. Nenu nijanga chepthunna, iga aa roju tarwatha asalu message kadhu kadha... iga aa roju tarwatha nannu nene block chesukoni, asalu nee side ke ravodhu ani fix ayya.',
-          'Mothaniki aithe birthday vachindhi. Aa roju chepthunna kadha, asalu aa roju artham ayyindhi—just nee nundi wish vasthadhi ani aa roju motham wait chesina. Just imagine chesuko, nuvvu okkosari active loki radaniki 10:30 kuda avthunde. Nenu 6 nundi wait chesina. Nenu nee kosam daily enni hours wait chesina, naku 0.01 percent kuda em anipiyadhu. Nuvvu entha late ga active loki vachina, nenu okkasari anna anna, "Active loki jaldi raa" ani? Nenu chivariki Goa ki vellina, functions ki attend ayna, friends tho kurchunna... nenu niku ey okkaroju miss cheyakunda active lo unnana ledha? Alantidhi, nenu just okka wish ye nee nundi expect chesindhi. Aa wish kuda rakunte ela untadho telusu. Poni wish cheyyakunna malli emanna message chesthava ante ala kadhu—malli nene message cheyyali. Chudu aa screenshot, aa roju na birthday roju just nuvvu wish chesthe chalu ani half-day leave kuda pettina. Just nuvvu message chesthe chalu, aa roju nene motham open ayyi chepdham anukunna. Iga inka enni rojulu ila ani cheppi, motham ee images, ee screenshots anni pettesi chepdham anukunna. Idhi situation, kani idhi workout ayyela ledhu—motham open aipoyi anni cheppesi chepdham anukunna. Nuvvu ante naku ishtame, kani idhi work out ayyela ledhu, asalu nee range veru... ani. Kani aa roju asalu chepthunna kadha, aa okka wish kosam wait aithe chesthunna, kani asalu first time artham ayyindhi—asalu endhi inthala connect avvadam ani. Nuvvu chepthe nammav, kani asalu aa roju mental kadhu kadha, motham out of control kadhu kadha. Asalu aa roju first time headache anedhi ila untundha ani first time experience chesina. Mothaniki edho sound girr... ani nenu chepthunna kadha, eppudu talchukonna asalu bhayam aithundhi. Just okka wish nalo inni marpulu techinda ani nene shock ayya.',
-          'Sare, iga birthday ki kuda message cheyyalev. Poni tarwatha ayna nee nundi message vasthadha ante adhi radhu ani naku telusu—ante eppudu malli nene message cheyyali. Okavela chesthe nemo malli antav, "Endhuku?" antav, asalu em teliyanattu.',
-          'Almost okka month iga active lo lenu, malli Jan lo nene vacha active loki. Just imagine chesko, aa okka wish nannu entha effect chesindho. Nuvvu active loki okkosari 4–5 hours pattina nenu wait chesthunde kadha. Nenu chepthunna kadha, almost kadhu kadha, asalu aa birthday roju eppatiki talchukonna ela feel ayyano nake telusu. Nuvvu okkaroju active loki rakuntene nenu message chesthunde, "Em ayyindhi, antha okay na?" ani. Alantidhi nuvvu aa okka wish enni side-laki dari teesindho chudu inka.',
-        ],
-        media: ['i29', 'i34', 'i40', 'i45', 'i47', 'i59'].map(resolveMediaToken),
-      },
-    ],
-    media: ['i19', 'i32'].map(resolveMediaToken),
-  },
-  {
-    year: '2026',
-    entries: [],
-    months: [
-      {
-        name: 'January',
-        entries: [],
-        media: [
-          'i39', 'i42', 'i60',
-          'r27', 'r28', 'r29', 'r30', 'r31', 'r32', 'r35',
-          'y4 (22nd)', 'y7 (19th)', 'y45',
-        ].map(resolveMediaToken),
-      },
-      {
-        name: 'February',
-        entries: [
-          "Ee month lo meet avvadam... asalu aa roju kaludham ani nenu endhuku annano niku telusa? Kani nuvvu matram 'bro' ani annav. Nijam cheppalante, na birthday roju nuvvu wish cheyakapoyesariki aa roje na pani almost aipoindhi. Just imagine chesuko Shivani... nuvvu ye roju active loki vachina nenu wait chesana ledha? Nenu Goa lo unna, job chesthunna, bayata unna, functions ki vellina... niku ivvalsina time niku ichana ledha? Alantidhi, nee nundi just okka birthday wish expect cheyadam thappa?",
-          'Birthday roju wish cheyyalev kadha—almost aa roje na pani motham aipoindhi anukunna. Nenu aa roju meet avdham ani annadhi na kosam kadhu, nee kosam. Nuvvu elago message cheyyavu, poni chesina reply ivvavu. Nenu aa roju nuvvu okkavela meet avdham ani ante, Feb 15th—ee pic chudu—Mahashivaratri roju meet avdham ani anukunna. Nenu chepdham ani anukunnadhi kuda adhey: "Asalu nee range veru, idhi work out kadhu" ani. Ee pic chudu, okkavela nuvvu meet avdham ani ante, nene okka week aagu ani cheppi ee tattoo kuda eskundham ani unde—aa roju ishtam lo eskundham ani anukunna, aa tattoo kavalante date chudu.',
-          'Eppudu nenu aa roju intlo vallaki teliyakunda aa 10 lakhs chitti vesina. Nuvvu birthday ki wish kuda cheyyakapoyina, atleast aa vishayam niku anna cheppali kadha. Nenu chepthunna kadha, poni message emanna chesthav ante cheyyavu, poni nenu message chesina reply ivvavu. Poni evvi anni ok unna, malli caste kuda same kadhu—aa vishyam chepdham anna, naku evvi anni cheppadam chat lo... nuvvu aa 4 days ki reply isthav message chesthe, inka ela cheppedhi? So, atleast meet ayyi chepdham ani anukunna. Na mind lo rendu situations run avthunnayi—okkavela nenu ila chepthe nuvvu em anukuntavo ani: "Nee range veru, asalu idhi work out ayyela ledhu, so dhinni ikkaditho aapedham" ani. Ayna kuda nuvvu birthday ki wish cheyyakunna kuda, nenu 10 lakhs chitti kattina. Nenu chepthunna kadha, naku nee medha unna expectations veru.',
-          'Kavalante ee reel kuda chusko—aa roju okkavela meet ayyi unte, okka photo nenu expect chesina nee nundi anthe. Nuvvu \'Yes\' anna leka \'No\' anna, nenu just ilanti okka photo expect chesina anthe. Nuvvu iche reply ki nenu evvi message lo cheppadam correct kadhu ani anipinche, nenu kaludham ani anna. Just imagine chesko—nuvvu okkaroju active loki rakapoina, nenu atleast notes lo anna message pettana ledha, "Arey em ayyindhi, antha ok na?" ani? Alantidhi nenu almost malli one month varaku assalu active loki vachana cheppu? Nenu eppatiki chepthunna kadha, aa okka roju nannu entha effect teesindho nake telusu. Poni wish cheyyakapoyina malli nene kadha message chesindhi evvi anni cheppali ani. Wish cheyyakapoyina nenu aa 10 lakhs chitti kattina. Nenu chepthunna kadha, naku nee medha unna expectations veru. Ma friends kuda "Arey, thanu evaru ani ra?" ani adigithe, nenu "Relative ra" ani chepthunde inka. Adhi nenu inka 2020 aa time lo petkunna VIRAT.TOddeM Shivani—just imagine chesko, nijam cheppali ante nenu asalu Instagram create chesindhe nee kosam. Nuvvu osthe ne kadha aa roju post pettindhi, 23rd Oct "Happy?" ani. Inni years lo enni stories pettina kadha, close friends lo kuda add chesi pettina kadha.',
-          'Aa roju nenu meet avdham ani anna intention kuda adhey—just okka pic expect chesina. Nuvvu \'Yes\' anna \'No\' anna, okka pic nenu expect chesindhi. Nenu oppukunta nuvvu exams unnai ani annav, kani ayna sare nenu meet avdham ani anna—ante cheppali kadha, ee caste, 10 lakhs chitti, nenu nuvvu unna situation ki nenu idhey chepdham ani anukunna: "Nee range veru, asalu idhi work out ayyela ledhu, so dhinni ikkaditho aapedham" ani. Kavalante idhi chudu—just get-together lo ayna atleast ninnu chudochu ani na excitement chudu, aa roju "Nenu ready ra mama" ani pettana ledha? Okavela nenu vere ammayitho chat chesina nee topic ye vasthadhi chudu.',
-          "Nuvvu aa roju atleast idhi reason, adhi reason ani cheppi, nuvvu 'bro' ani undi unte assalu aa mata naku kuda antha effect cheyyakapothunde. Nuvvu exams unnai ani cheppina, nenu meet avdham annadhi nee kosame—aa roju na kosam kadhu. Alage Feb 15th—ante aa roju ki 1 year aipoindhi job, ante inko 1 year aithe 2 years experience vasthundhi kadha, emanna aithe chuskovachu anna hope unde. Kani aa roju cheppevadini—okko one year aithe 2 years experience vasthe tarwatha emanna manage cheskovachu ani cheppali ani unde aa roju. Kani 'bro' ani edho reason tho cheppi undi unte, nenu kuda em anukokapothunde. Naku aa roju nuvvu unna situation ki 'bro' anadame manchidhi anipinchindhi. Kani untai kadha ee 11 years of expectations—nenu chepthunna kadha, idhi chepthe artham kadhu. Nuvvu reason lekunda 'bro' annav kadha, adhi... asalu nenu aa roju okka pic expect chesina anthe.",
-          'Almost nuvvu \'bro\' anna one 10 days ke job resign chesina—adhi kuda without payslips and experience letter. Nenu em chesthunnano nake artham kale aa situation lo. Asalu nuvvu edho \'bro\' annav ani kadhu, adhe time lo office lo aa manager kuda work chesthunna, "Work cheyatle" antadu. Nenu petkunna expectations ye ivvi—nenu edho \'bro\' annav ani nenu ila chesanu ani chepthale okke time lo. Asalu nenu nuvvu wish cheyyakapoyina nenu aa 10 lakhs chitti—adhi intlo vallaki teliyakunda (nenu chepthunna kadha, naku nee medha unna expectations veru—aa roju Kohli birthday roju story lo pettina kadha, adhi naku nee medha unna expectations), adhe time lo manager nannu ala anadam—assalu em artham kale. Tarwatha anipinchindhi nenu teesukunna decision correct kadhu ani, kani chepthunna kadha, adhi explain chese situation kadhu. Adhi anthe—\'out of control\' antaru kadha, ala aipoindhi. Evariki cheppukovali idhi antha? Nenu chepthunna kadha, naadhe thappu mari—ekkuva nene expect chesana ani anipinchindhi.',
-        ],
-        media: ['i51', 'y5 (15th)'].map(resolveMediaToken),
-      },
-      { name: 'March', entries: [], media: [] },
-      { name: 'April', entries: [], media: [] },
-      {
-        name: 'May',
-        entries: [],
-        media: [],
-      },
-      { name: 'June', entries: [], media: [] },
-      {
-        name: 'July',
-        entries: [
-          'Malli July lo join ayna vere company lo—ante 6 months aithundhi, kani ippudu nenu idhi just okka experience certificate kosam chesthunna. Aa old company lo vallu nenu 15 months work chesinandhuku kanisam 1 year certificate ichina baguntunde ippudu—atleast manchi salary ayna vasthunde nenu teesukunna aa decision ki. Kani aa experience certificate, payslips ivvale kabatti malli fresher ga start cheyalsi vachindhi—adhi kuda just okka 1 year certificate kosam. Fake certificate pedithe manchi salary vasthadhi nenu already work chesinandhuku, kani naku ishtam ledhu fake certificate pettadam.',
-        ],
-        media: ['i57'].map(resolveMediaToken),
-      },
-      { name: 'August', entries: [], media: [] },
-      { name: 'September', entries: [], media: [] },
-      {
-        name: 'October',
-        entries: [],
-        media: ['i37', 'i43', 'i46', 'i54', 'v4', 'y44', 'z1'].map(resolveMediaToken),
-      },
-      {
-        name: 'November',
-        entries: [],
-        media: ['y2', 'y3', 'y42', 'z2', 'z5'].map(resolveMediaToken),
-      },
-      {
-        name: 'December',
-        entries: [],
-        media: [],
-      },
     ],
     media: [],
   },
 ]
 
 export const CLOSING_THOUGHTS = {
-  entries: [
-    "Okavela nenu niku nuvvu future lo doctor avthav ane uddhesham tho propose chesanu ani niku anipisthe, nannu block cheseyyi. Lekunte naku cheppu, nannu nene block chesukunta. Naku ippatiki kuda aa 'doctor' ane feel ye ratledhu, andhukey nuvvu doctor post pettina tarwatha kuda nenu niku kanisam 'Congratulations' ane message kuda pettaledhu. Ante naku teliyadha Shivani, cheppu? '8 Vasantalu' movie chudu ani cheppina naku, Bathukamma roju oka pic story lo pettu ani adigina naku... congrats ani pettadam teliyadha cheppu? Nenu ninnu school days nundi chusthu vasthunna, dhaniki reason kuda adhey. Nuvvu doctor ayna kakunna... crush-uu crush-ye kadha!",
-    'Ee doctor reel chudu... idhi nenu 2023 lone niku share chedham ani save chesukunna. Kani appudu na life lo unna situations alantivi, so aa reel niku share cheyadaniki intha time pattindhi.',
-    "Inka okkokkasari 2025 lo evening 6 nundi wait chesthe, nuvvu eppudo night 10:30 ki active loki vasthunde. Kani appudu kuda naku 1% kuda em anipinchakapoyedhi. Nenu emani alochinchevadini ante... nenu 6 nundi 10:30 varaku wait chesina, nee mind lo kuda 'active loki ravali' anna alochana untundhi kadha! So, nee mind lo kuda adhey thought untundhi kabatti, nuvvu eppudu active loki vasthav ani nenu kuda alage wait chesthu undevadini.",
-    'Mundhuga, a huge sorry Shivani. Aa birthday roju ninnu wish cheyanandhuku. Kani dhani badhulu, repu nee future etu vellina, niku life-long gurthundipoye oka gift iyyalani decide ayya. Dhaaniki reason kuda nuvve. Nuvvu DP lo \'vibe\' ani pettukunnav kadha, ah okka chinna mata chusi \'Mirai\' movie lo \'Vibe\' song oka 100+ times vinese untanu. Ala vinnaka vinnaka, andhulo oka lyric naku baga connect ayyindhi: "Nee peru tattoo la raseyana". Ivala nenu ee tattoo veyinchukovadaniki reason kuda nuvve.',
-    'Chudu Shivani, naku aa roju 30th Jan roju... aa roju naku unde excitement just ninnu chudali ani! Nenu pettina messages chudu—"Nenu ready ra mama, March 15th ala plan chedham" ani nene anna kadha. Appudu naku hope anedhi okkati unde... emanna aithe chuskovachu ani nenu anukunna.',
-  ],
+  entries: [],
   media: [],
 }
 
 export const EXTRA_IMAGES = []
 
-export const POINTS_TO_ELABORATE = [
-  'Green color saree happiness.',
-  'Reason behind the meeting on Shivaratri 2026.',
-  'Water DPs.',
-  'Nenu ivvi anni cheppindhi edho impress cheyadaniki kadhu.',
-  '10 lakhs loan reason behind.',
-  'Combination of username, Om Narasimha movie release, exact ga Shree Rama Navami roju post cheyadam (personal spiritual feelings).',
-  'Reason behind quitting non-veg from 2025 birthday.',
-  'Green saree happiness DP in 2023.',
-  'DP in 2025 (during training).',
-  'DP in 2026.',
-  'Insta close friend stories.',
-  'Active now screenshots.',
-  'Get-together (before and after).',
-  'Caste issue.',
-  'Pawan asking "who is her" screenshot.',
-  'Pranathi asking if Shivani replied.',
-  'Secure folder.',
-  'YouTube 1125.',
-  'Jan 2026: Nuvvu JGL ki ravadam, nenu padukunnavadini lechi vadham anukuntha kopam unde kani rale.',
-  'Reason for not coming to the get-together.',
-  'What actually happening / okavela Shivaratri ki meet ayyi unte.',
-]
+export const POINTS_TO_ELABORATE = []
 
-export const REUSABLE_IMAGE_PROMPT = `Print the exact love letter/story provided below word-for-word—do NOT change, summarize, or add any new text. 
-
-Generate and place warm, expressive animated images and multi-panel collages directly between the relevant sections of the text so the reader feels the full emotion and context of every moment like an illustrated storybook.
-
-STRICT VISUAL CONSISTENCY RULES FOR ALL IMAGES:
-- Art Style: Warm, cinematic 2D anime / Pixar-inspired animated illustration, soft lighting, expressive faces, and emotional storytelling.
-- Male Character: South Indian guy (DOB: December 11, 1999) ALWAYS wearing a green shirt and light brown cargo pants.
-- Female Character (Shivani): South Indian girl (Birthday: July 25th) ALWAYS wearing a green chudidar.
-- Age Progression: Accurately age both characters in sync with each year mentioned in the story (e.g., Age 15 in 2015, Age 16 in 2016, Age 17 in 2017, Age 18 in 2018, Age 20 in 2020, Age 22 in 2022, Age 23 in 2023, Age 25 in 2025, Age 26 in 2026).
-- Format: Use single illustrations for key emotional moments and 2-to-4 panel collages where multiple connected events happen in the same year.
-
-[PASTE YOUR COMPLETED STORY HERE]`
+export const REUSABLE_IMAGE_PROMPT = ''
