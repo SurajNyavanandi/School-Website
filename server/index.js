@@ -44,9 +44,12 @@ app.use('/api/dashboard', dashboardRoutes);
 
 const distDir = path.resolve(import.meta.dirname, '../dist');
 const distIndex = path.join(distDir, 'index.html');
-if (!process.env.VERCEL && fs.existsSync(distIndex)) {
+if (fs.existsSync(distIndex)) {
   app.use(express.static(distDir));
-  app.get('*', (_req, res) => {
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api')) {
+      return next();
+    }
     res.sendFile(distIndex);
   });
 }
