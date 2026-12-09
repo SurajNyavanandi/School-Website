@@ -74,13 +74,16 @@ function App() {
   }, [])
 
   const isKnownRoute = KNOWN_ROUTES.has(pathname)
-  const effectivePath = isKnownRoute ? pathname : user ? '/dashboard' : '/'
+  let effectivePath = isKnownRoute ? pathname : (user ? '/dashboard' : '/')
+  if (effectivePath === '/dashboard' && !user) {
+    effectivePath = '/'
+  }
 
   useEffect(() => {
-    if (!loading && !isKnownRoute) {
+    if (!loading && (!isKnownRoute || (pathname === '/dashboard' && !user))) {
       window.history.replaceState(null, '', effectivePath)
     }
-  }, [loading, isKnownRoute, effectivePath])
+  }, [loading, isKnownRoute, pathname, user, effectivePath])
 
   if (loading && !isKnownRoute) {
     return (

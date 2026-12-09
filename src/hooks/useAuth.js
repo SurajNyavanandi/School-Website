@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { fetchCurrentAdmin, logoutAdmin } from '../services/authService'
+import { logoutAdmin } from '../services/authService'
 
 export function useAuth() {
   const [user, setUser] = useState(null)
@@ -8,19 +8,11 @@ export function useAuth() {
   useEffect(() => {
     let active = true
 
-    fetchCurrentAdmin()
-      .then((currentUser) => {
-        if (active) {
-          setUser(currentUser)
-        }
-      })
-      .catch(() => {
-        if (active) {
-          setUser(null)
-        }
-      })
+    logoutAdmin()
+      .catch(() => {})
       .finally(() => {
         if (active) {
+          setUser(null)
           setLoading(false)
         }
       })
