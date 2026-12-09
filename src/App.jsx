@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { ProtectedRoute } from './components/ProtectedRoute'
+import { PrivacyShield } from './components/PrivacyShield'
 import { useAuth } from './hooks/useAuth'
 import { DashboardPage } from './pages/DashboardPage'
 import { LoginPage } from './pages/LoginPage'
@@ -98,34 +99,40 @@ function App() {
 
   if (effectivePath === '/' || effectivePath === '/login') {
     return (
-      <LoginPage
-        user={user}
-        loading={loading}
-        onNavigate={navigate}
-        onOtpSent={handleOtpSent}
-        onDirectLogin={setUser}
-      />
+      <PrivacyShield userEmail={user?.email || 'School Portal Public'}>
+        <LoginPage
+          user={user}
+          loading={loading}
+          onNavigate={navigate}
+          onOtpSent={handleOtpSent}
+          onDirectLogin={setUser}
+        />
+      </PrivacyShield>
     )
   }
 
   if (effectivePath === '/verify-otp') {
     return (
-      <VerifyOtpPage
-        user={user}
-        loading={loading}
-        pendingEmail={pendingEmail}
-        devFallback={devFallback}
-        onVerified={setUser}
-        onClearPendingEmail={handleClearPendingEmail}
-        onNavigate={navigate}
-      />
+      <PrivacyShield userEmail={user?.email || 'School Portal Verification'}>
+        <VerifyOtpPage
+          user={user}
+          loading={loading}
+          pendingEmail={pendingEmail}
+          devFallback={devFallback}
+          onVerified={setUser}
+          onClearPendingEmail={handleClearPendingEmail}
+          onNavigate={navigate}
+        />
+      </PrivacyShield>
     )
   }
 
   return (
-    <ProtectedRoute user={user} loading={loading} onRedirect={(to) => navigate(to, { replace: true })}>
-      <DashboardPage user={user} onSignOut={signOut} onNavigate={navigate} />
-    </ProtectedRoute>
+    <PrivacyShield userEmail={user?.email || 'School Admin'}>
+      <ProtectedRoute user={user} loading={loading} onRedirect={(to) => navigate(to, { replace: true })}>
+        <DashboardPage user={user} onSignOut={signOut} onNavigate={navigate} />
+      </ProtectedRoute>
+    </PrivacyShield>
   )
 }
 
