@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
 
 export function PrivacyShield({ userEmail = 'Secure School Portal', allowEdit = false, children }) {
-  const [showWarning, setShowWarning] = useState(false)
-  const [isBlurred, setIsBlurred] = useState(false)
+  const [showScreenshotModal, setShowScreenshotModal] = useState(false)
 
   useEffect(() => {
     if (allowEdit) return
@@ -18,14 +17,14 @@ export function PrivacyShield({ userEmail = 'Secure School Portal', allowEdit = 
         (mod && e.shiftKey && ['s', 'i', 'j', 'c', '3', '4', '5', 'p'].includes(key))
       ) {
         e.preventDefault()
-        setShowWarning(true)
-        setTimeout(() => setShowWarning(false), 3000)
+        setShowScreenshotModal(true)
       }
     }
 
     const handleCopy = (e) => {
       if (!allowEdit && !['INPUT', 'TEXTAREA'].includes(e.target.tagName)) {
         e.preventDefault()
+        setShowScreenshotModal(true)
       }
     }
 
@@ -35,37 +34,14 @@ export function PrivacyShield({ userEmail = 'Secure School Portal', allowEdit = 
       }
     }
 
-    // Mobile app switching / background blur / screenshot curtain detection
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === 'hidden') {
-        setIsBlurred(true)
-      } else {
-        setIsBlurred(false)
-      }
-    }
-
-    const handleBlur = () => {
-      setIsBlurred(true)
-    }
-
-    const handleFocus = () => {
-      setIsBlurred(false)
-    }
-
     window.addEventListener('keydown', handleKeyDown)
     document.addEventListener('copy', handleCopy)
     document.addEventListener('contextmenu', handleContextMenu)
-    document.addEventListener('visibilitychange', handleVisibilityChange)
-    window.addEventListener('blur', handleBlur)
-    window.addEventListener('focus', handleFocus)
 
     return () => {
       window.removeEventListener('keydown', handleKeyDown)
       document.removeEventListener('copy', handleCopy)
       document.removeEventListener('contextmenu', handleContextMenu)
-      document.removeEventListener('visibilitychange', handleVisibilityChange)
-      window.removeEventListener('blur', handleBlur)
-      window.removeEventListener('focus', handleFocus)
     }
   }, [allowEdit])
 
@@ -91,29 +67,40 @@ export function PrivacyShield({ userEmail = 'Secure School Portal', allowEdit = 
         }
       }}
     >
-      <div className={`transition-all duration-300 ${isBlurred ? 'filter blur-2xl opacity-20' : ''}`}>
+      <div className={`transition-all duration-300 ${showScreenshotModal ? 'filter blur-2xl select-none pointer-events-none' : ''}`}>
         {children}
       </div>
 
-      {/* Mobile & Desktop App Switch / Screenshot Privacy Curtain */}
-      {isBlurred && (
-        <div className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-6 text-center text-white pointer-events-none">
-          <div className="max-w-xs space-y-2">
-            <div className="w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center mx-auto text-xl font-bold">
-              🔒
-            </div>
-            <h3 className="font-semibold text-lg">Secure Session Protected</h3>
-            <p className="text-xs text-slate-400">Content hidden during app switch or external capture attempt.</p>
-          </div>
-        </div>
-      )}
+      {/* Screenshot Warning Modal */}
+      {showScreenshotModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
+          <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 p-6 max-w-sm w-full text-center relative animate-scaleUp">
+            <button
+              onClick={() => setShowScreenshotModal(false)}
+              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer"
+              aria-label="Close modal"
+            >
+              ✕
+            </button>
 
-      {/* Screenshot / Security Warning Banner */}
-      {showWarning && (
-        <div className="fixed inset-x-0 top-6 z-50 flex justify-center px-4 pointer-events-none">
-          <div className="bg-slate-900/95 text-white px-6 py-3 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-md border border-slate-700 text-sm font-semibold animate-bounce">
-            <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping" />
-            Screenshots and copying are disabled for security reasons.
+            <div className="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+              📸
+            </div>
+
+            <h3 className="text-lg font-bold text-slate-900 mb-2">
+              Security Notice
+            </h3>
+
+            <p className="text-slate-600 text-sm mb-6 leading-relaxed font-medium">
+              Screenshot tiskoku nenu evvi emi delete cheyyanu ok na
+            </p>
+
+            <button
+              onClick={() => setShowScreenshotModal(false)}
+              className="w-full py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-2xl shadow-lg shadow-blue-500/25 transition-all text-sm cursor-pointer"
+            >
+              Got it, Close
+            </button>
           </div>
         </div>
       )}
