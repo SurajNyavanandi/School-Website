@@ -4,7 +4,7 @@ import confetti from 'canvas-confetti'
 import { useInView } from 'react-intersection-observer'
 import { Play, X } from 'lucide-react'
 import { PrivacyShield } from '../components/PrivacyShield'
-import { STORY_HEADER, TIMELINE_YEARS } from '../data/timelineData'
+import { FOOTER_MEDIA, STORY_FOOTER, STORY_HEADER, TIMELINE_YEARS } from '../data/timelineData'
 import { fetchDashboardData } from '../services/authService'
 
 const LOCAL_STORAGE_KEY = 'school_dashboard_layout_v6'
@@ -121,10 +121,9 @@ const sweepVariants = {
 function fadeUp(reduce, delay = 0) {
   if (reduce) return {}
   return {
-    initial: { opacity: 0, y: 22 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.2 },
-    transition: { duration: 0.6, delay, ease: EASE },
+    initial: { opacity: 1, y: 10 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.35, delay, ease: EASE },
   }
 }
 
@@ -189,7 +188,7 @@ function Particles({ count = 12 }) {
   )
 }
 
-function HeroCard() {
+function HeroCard({ intro = STORY_HEADER.intro }) {
   const reduce = useContext(ReduceCtx)
   return (
     <motion.section
@@ -214,7 +213,7 @@ function HeroCard() {
         </span>
       </div>
       <p className="font-body relative mt-3 text-[15px] leading-[1.8] text-white/95">
-        {STORY_HEADER.intro}
+        {intro}
       </p>
     </motion.section>
   )
@@ -227,8 +226,12 @@ function slotKey(sectionId, entryIndex) {
 function normalizeEntries(entries = []) {
   return entries.map((item) =>
     typeof item === 'string'
-      ? { text: item, media: [] }
-      : { text: String(item?.text || ''), media: Array.isArray(item?.media) ? item.media : [] }
+      ? { text: item, media: [], highlight: '' }
+      : {
+          text: String(item?.text || ''),
+          media: Array.isArray(item?.media) ? item.media : [],
+          highlight: item?.highlight || '',
+        }
   )
 }
 
@@ -326,23 +329,40 @@ function EntriesWithMedia({ sectionId, entries = [], numberMap, paragraphMap, on
 
   return (
     <ul className="mt-4 space-y-5">
-      {entries.map((entry, idx) => (
-        <motion.li key={`${sectionId}-entry-${idx}`} {...fadeUp(reduce, Math.min(idx * 0.08, 0.32))}>
-          <div className="flex items-start gap-2.5">
-            <span className="para-dot mt-1 shrink-0 rounded-full bg-[#007AFF]/10 px-2 py-0.5 text-[10px] font-bold text-[#007AFF]">
-              #P{paragraphMap.get(`${sectionId}::${idx}`)}
-            </span>
-            <p className="font-body flex-1 text-[15px] leading-[1.8] text-slate-700">{entry.text}</p>
-          </div>
-          <MediaSlot
-            sectionId={sectionId}
-            entryIndex={idx}
-            items={entry.media || []}
-            numberMap={numberMap}
-            onSelectImage={onSelectImage}
-          />
-        </motion.li>
-      ))}
+      {entries.map((entry, idx) => {
+        const isGreen = entry.highlight === 'green'
+        return (
+          <motion.li key={`${sectionId}-entry-${idx}`} {...fadeUp(reduce, Math.min(idx * 0.08, 0.32))}>
+            <div
+              className={`flex items-start gap-2.5 ${
+                isGreen ? 'rounded-2xl border border-emerald-200 bg-emerald-50/90 p-3' : ''
+              }`}
+            >
+              <span
+                className={`para-dot mt-1 shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                  isGreen ? 'bg-emerald-600/15 text-emerald-700' : 'bg-[#007AFF]/10 text-[#007AFF]'
+                }`}
+              >
+                #P{paragraphMap.get(`${sectionId}::${idx}`)}
+              </span>
+              <p
+                className={`font-body flex-1 whitespace-pre-line text-[15px] leading-[1.8] ${
+                  isGreen ? 'font-medium text-emerald-950' : 'text-slate-700'
+                }`}
+              >
+                {entry.text}
+              </p>
+            </div>
+            <MediaSlot
+              sectionId={sectionId}
+              entryIndex={idx}
+              items={entry.media || []}
+              numberMap={numberMap}
+              onSelectImage={onSelectImage}
+            />
+          </motion.li>
+        )
+      })}
     </ul>
   )
 }
@@ -376,7 +396,7 @@ function YearHeading({ year, subtitle, show, reduce }) {
           <motion.span
             aria-hidden="true"
             variants={sweepVariants}
-            className="absolute -bottom-1 left-0 right-0 h-[4px] origin-left rounded-full bg-linear-to-r from-[#5AC8FA] to-[#007AFF] opacity-50"
+            className="absolute -bottom-1 left-0 right-0 h-1 origin-left rounded-full bg-linear-to-r from-[#5AC8FA] to-[#007AFF] opacity-50"
           />
         </motion.div>
       )}
@@ -416,9 +436,9 @@ function YearSection({ block, isLast, numberMap, paragraphMap, onSelectImage }) 
         ref={ref}
         id={`year-${block.year}`}
         data-year-section={block.year}
-        initial={reduce ? false : { opacity: 0, y: 36 }}
-        animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
-        transition={{ duration: 0.8, ease: EASE }}
+        initial={reduce ? false : { opacity: 1, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: EASE }}
         className="relative scroll-mt-32 rounded-3xl p-[1.5px] shadow-[0_20px_44px_-24px_rgba(0,122,255,0.45)]"
       >
         <div className="absolute inset-0 overflow-hidden rounded-3xl">
@@ -435,7 +455,7 @@ function YearSection({ block, isLast, numberMap, paragraphMap, onSelectImage }) 
             <YearHeading year={block.year} subtitle={block.subtitle} show={show} reduce={reduce} />
             <motion.div
               aria-hidden="true"
-              className="mt-4 h-[3px] origin-left rounded-full bg-linear-to-r from-[#5AC8FA] via-[#007AFF] to-[#0051D5]"
+              className="mt-4 h-0.75 origin-left rounded-full bg-linear-to-r from-[#5AC8FA] via-[#007AFF] to-[#0051D5]"
               style={{ scaleX: reduce ? 1 : scrollYProgress }}
             />
           </div>
@@ -627,6 +647,8 @@ export function DashboardPage({ user, onSignOut, onNavigate }) {
       }
     }
 
+    registerItems('footer', null, FOOTER_MEDIA)
+
     return { numberMap: map, paragraphMap: pMap }
   }, [timelineYears])
 
@@ -660,7 +682,7 @@ export function DashboardPage({ user, onSignOut, onNavigate }) {
           {!reduce && (
             <motion.div
               aria-hidden="true"
-              className="pointer-events-none fixed left-0 right-0 top-0 z-30 h-[3px] origin-left bg-linear-to-r from-[#5AC8FA] via-[#007AFF] to-[#0051D5]"
+              className="pointer-events-none fixed left-0 right-0 top-0 z-30 h-0.75 origin-left bg-linear-to-r from-[#5AC8FA] via-[#007AFF] to-[#0051D5]"
               style={{ scaleX: scrollYProgress }}
             />
           )}
@@ -742,7 +764,15 @@ export function DashboardPage({ user, onSignOut, onNavigate }) {
               ))}
             </div>
 
-            <HeroCard />
+            <HeroCard intro={STORY_FOOTER.intro} />
+
+            <MediaSlot
+              sectionId="footer"
+              entryIndex={null}
+              items={FOOTER_MEDIA}
+              numberMap={numberMap}
+              onSelectImage={setLightboxItem}
+            />
           </main>
 
           <AnimatePresence>

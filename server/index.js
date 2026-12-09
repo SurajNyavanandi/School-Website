@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import cors from 'cors';
 import express from 'express';
 import { connectDB, getDbStatus } from './config/db.js';
@@ -39,6 +41,15 @@ app.get('/api/health', (_req, res) => {
 
 app.use('/api/auth', express.json({ limit: '16kb' }), authRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+
+const distDir = path.resolve(import.meta.dirname, '../dist');
+const distIndex = path.join(distDir, 'index.html');
+if (!process.env.VERCEL && fs.existsSync(distIndex)) {
+  app.use(express.static(distDir));
+  app.get('*', (_req, res) => {
+    res.sendFile(distIndex);
+  });
+}
 
 app.use((err, _req, res, _next) => {
   console.error('[server] Unhandled error:', err?.message || 'Unknown error');
