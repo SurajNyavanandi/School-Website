@@ -1,8 +1,8 @@
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion, useScroll } from 'motion/react'
 import confetti from 'canvas-confetti'
 import { useInView } from 'react-intersection-observer'
-import { Play, X } from 'lucide-react'
+import { Maximize2, Play, X } from 'lucide-react'
 import { PrivacyShield } from '../components/PrivacyShield'
 import { FOOTER_MEDIA, STORY_FOOTER, STORY_HEADER, TIMELINE_YEARS } from '../data/timelineData'
 import { fetchDashboardData } from '../services/authService'
@@ -277,8 +277,8 @@ function MediaSlot({ sectionId, entryIndex = null, items = [], numberMap, onSele
             <button
               type="button"
               onClick={() => onSelectImage({ ...item, number: itemNumber })}
-              className="relative block w-full overflow-hidden bg-[#F5F5F7]"
-              aria-label={isVideo ? `Play video #${itemNumber} ${item.label}` : undefined}
+              className="group relative block w-full overflow-hidden bg-[#F5F5F7]"
+              aria-label={isVideo ? `Play video #${itemNumber} ${item.label}` : `Open image #${itemNumber} ${item.label}`}
             >
               {isVideo ? (
                 <>
@@ -307,6 +307,9 @@ function MediaSlot({ sectionId, entryIndex = null, items = [], numberMap, onSele
                   transition={{ duration: 0.5, ease: EASE }}
                 />
               )}
+              <span className="pointer-events-none absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-xs transition group-hover:bg-[#007AFF]">
+                <Maximize2 className="h-3.5 w-3.5" />
+              </span>
             </button>
             <div className="flex items-center gap-1.5 border-t border-slate-200/60 bg-white px-2.5 py-2">
               <span className="media-number shrink-0 rounded-full bg-[#007AFF] px-2 py-0.5 text-[10px] font-bold text-white">
@@ -563,7 +566,48 @@ export function DashboardPage({ user, onSignOut, onNavigate }) {
   const [signingOut, setSigningOut] = useState(false)
   const [activeYear, setActiveYear] = useState(() => timelineYears[0]?.year)
   const barRef = useRef(null)
+  const lightboxPushedRef = useRef(false)
   const { scrollYProgress } = useScroll()
+
+  const openLightbox = useCallback((item) => {
+    if (!lightboxPushedRef.current) {
+      window.__lightboxActive = true
+      window.history.pushState({ lightbox: true }, '', window.location.pathname)
+      lightboxPushedRef.current = true
+    }
+    setLightboxItem(item)
+  }, [])
+
+  const closeLightbox = useCallback(() => {
+    setLightboxItem(null)
+    if (lightboxPushedRef.current) {
+      lightboxPushedRef.current = false
+      window.__lightboxActive = true
+      window.history.back()
+      setTimeout(() => {
+        window.__lightboxActive = false
+      }, 0)
+    } else {
+      window.__lightboxActive = false
+    }
+  }, [])
+
+  useEffect(() => {
+    const handleLightboxPop = () => {
+      if (lightboxPushedRef.current) {
+        lightboxPushedRef.current = false
+        setLightboxItem(null)
+        setTimeout(() => {
+          window.__lightboxActive = false
+        }, 0)
+      }
+    }
+    window.addEventListener('popstate', handleLightboxPop)
+    return () => {
+      window.removeEventListener('popstate', handleLightboxPop)
+      window.__lightboxActive = false
+    }
+  }, [])
 
   useEffect(() => {
     try {
@@ -655,11 +699,11 @@ export function DashboardPage({ user, onSignOut, onNavigate }) {
   useEffect(() => {
     if (!lightboxItem) return
     const handleEsc = (e) => {
-      if (e.key === 'Escape') setLightboxItem(null)
+      if (e.key === 'Escape') closeLightbox()
     }
     window.addEventListener('keydown', handleEsc)
     return () => window.removeEventListener('keydown', handleEsc)
-  }, [lightboxItem])
+  }, [lightboxItem, closeLightbox])
 
   const handleSignOut = async () => {
     setSigningOut(true)
@@ -671,8 +715,6 @@ export function DashboardPage({ user, onSignOut, onNavigate }) {
     const el = document.getElementById(id)
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
-
-  const initials = (user.email || 'A').slice(0, 2).toUpperCase()
 
   return (
     <ReduceCtx.Provider value={Boolean(reduce)}>
@@ -688,16 +730,7 @@ export function DashboardPage({ user, onSignOut, onNavigate }) {
           )}
 
           <header className="header-safe sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-            <div className="mx-auto flex max-w-md items-center justify-between gap-2 px-4 py-3">
-              <div className="flex min-w-0 items-center gap-2.5">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#007AFF] to-[#5AC8FA] text-xs font-bold text-white shadow-sm">
-                  {initials}
-                </div>
-                <div className="min-w-0">
-                  <h1 className="truncate text-xs font-semibold text-slate-900">{user.email}</h1>
-                </div>
-              </div>
-
+            <div className="mx-auto flex max-w-md items-center justify-end px-4 py-3">
               <motion.button
                 type="button"
                 onClick={handleSignOut}
@@ -759,7 +792,7 @@ export function DashboardPage({ user, onSignOut, onNavigate }) {
                   isLast={index === timelineYears.length - 1}
                   numberMap={numberMap}
                   paragraphMap={paragraphMap}
-                  onSelectImage={setLightboxItem}
+                  onSelectImage={openLightbox}
                 />
               ))}
             </div>
@@ -771,7 +804,7 @@ export function DashboardPage({ user, onSignOut, onNavigate }) {
               entryIndex={null}
               items={FOOTER_MEDIA}
               numberMap={numberMap}
-              onSelectImage={setLightboxItem}
+              onSelectImage={openLightbox}
             />
           </main>
 
@@ -786,43 +819,44 @@ export function DashboardPage({ user, onSignOut, onNavigate }) {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.25 }}
                 className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-3 backdrop-blur-sm"
-                onClick={() => setLightboxItem(null)}
+                onClick={closeLightbox}
               >
-                <motion.button
-                  type="button"
-                  onClick={() => setLightboxItem(null)}
-                  aria-label="Close image"
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  exit={{ scale: 0 }}
-                  whileTap={{ scale: 0.9 }}
-                  className="fixed right-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#007AFF] text-white shadow-lg"
-                  style={{ top: 'max(1rem, env(safe-area-inset-top))' }}
-                >
-                  <X className="h-5 w-5" strokeWidth={2.4} />
-                </motion.button>
-
                 <div
                   className="flex max-h-full max-w-full flex-col items-center justify-center"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  {lightboxItem.type === 'video' ? (
-                    <video
-                      src={lightboxItem.url}
-                      controls
-                      autoPlay
-                      playsInline
-                      className="max-h-[85dvh] max-w-full rounded-2xl bg-black shadow-2xl"
-                    />
-                  ) : (
-                    <motion.img
-                      layoutId={`media-${lightboxItem.url}`}
-                      src={lightboxItem.previewUrl || lightboxItem.url}
-                      alt={lightboxItem.label}
-                      className="max-h-[85dvh] max-w-full rounded-2xl object-contain shadow-2xl"
-                      transition={{ duration: 0.5, ease: EASE }}
-                    />
-                  )}
+                  <div className="relative inline-block max-w-full">
+                    <motion.button
+                      type="button"
+                      onClick={closeLightbox}
+                      aria-label="Close media"
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      exit={{ scale: 0 }}
+                      whileTap={{ scale: 0.9 }}
+                      className="absolute top-2.5 right-2.5 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-[#007AFF] text-white shadow-lg transition hover:bg-[#0066D6]"
+                    >
+                      <X className="h-4.5 w-4.5" strokeWidth={2.4} />
+                    </motion.button>
+
+                    {lightboxItem.type === 'video' ? (
+                      <video
+                        src={lightboxItem.url}
+                        controls
+                        autoPlay
+                        playsInline
+                        className="block max-h-[85dvh] max-w-full rounded-2xl bg-black shadow-2xl"
+                      />
+                    ) : (
+                      <motion.img
+                        layoutId={`media-${lightboxItem.url}`}
+                        src={lightboxItem.previewUrl || lightboxItem.url}
+                        alt={lightboxItem.label}
+                        className="block max-h-[85dvh] max-w-full rounded-2xl object-contain shadow-2xl"
+                        transition={{ duration: 0.5, ease: EASE }}
+                      />
+                    )}
+                  </div>
                   <div className="mt-3 flex max-w-full items-center gap-2 px-3">
                     {lightboxItem.number && (
                       <span className="media-number shrink-0 rounded-full bg-[#007AFF] px-2.5 py-0.5 text-[11px] font-bold text-white">

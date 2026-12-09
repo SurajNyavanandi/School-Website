@@ -120,7 +120,7 @@ export const TIMELINE_YEARS = [
       'Tanani chusina first roju adugudham ani anukunna, "nee number adugudham" ani. Kani direct ga adagalekapoyanu 😅. Okka 2 days exam time lo "Hi" ani cheppanu exam center lo.',
       'Iga last exam roju, etla ayithe atla ayindhi ani tana number adiganu 😳. Tarvatha "nee number adigochu" ani, tana number ayithe ichindhi. Kani chepthunna kadha? Pack ayipoindhi naku 😳, ayithe tanani number adigetappudu. Kani adhi yeppatiki gurthundipothadhi, ne kosam number adagadam.',
       'So Swetha number ichindhi kadha? Tarvatha holidays lo okka 2 days ki "Hi, thinnava?" (Naaku eppatiki vachinavey mudu messages: Hi, Thinnava, Em chesthunnav) ani message chesi, tarvatha tanani adiganu "nee number kavali" ani. Tanu aa message chusi reply kuda ivvaledhu 🙁. Nenu nee number adigina vishayam niku cheppindho ledho naku telidhu.',
-      'Tarvatha memu okasari get together chesukunnam, only boys ye, Limbadri Gutta paina. Appudu aa Bharath gadu natho annadu, "Arey, Shivani number adiginav ata?" ani. Vadiki Swetha cheppindhi, vallu relatives anta, ah Swetha, Bharath gadu.',
+      'Tarvatha memu okasari get together chesukunnam, only boys ye, Limbadri Gutta paina. Appudu aa Bharath gadu na okkaditho personal ga annadu, "Arey, Shivani number adiginav ata?" ani. Vadiki Swetha cheppi untadhi , vallu iddaru relatives anta, ah Swetha, Bharath gadu.',
       'Nenu adigindhi nee number. Chepthe niku cheppali, lekunte ledhu. Kani vadiki cheppadam ento naku asalu ardham kaledhu.',
     ],
     media: [],
@@ -225,16 +225,15 @@ export const TIMELINE_YEARS = [
       },
       {
         name: 'Reels',
+        mediaFirst: true,
         entries: [
-          'Enni reels share chesanu cheppu? Kani nuvvu aa reel pampinav ga, aa reel meaning, naaku nijam cheppali ante, 2026 lo artham ayindi. Appati varaku adhi just normal reel ane anukunna.',
+          {
+            text: 'Enni reels share chesanu cheppu? Kani nuvvu aa reel pampinav ga, aa reel meaning, naaku nijam cheppali ante, 2026 lo artham ayindi. Appati varaku adhi just normal reel ane anukunna.',
+            media: ['z6'].map(resolveMediaToken),
+          },
           'Aa okko reel pampadaniki correct content kosam wait chesthunde, niku pampadaniki.',
         ],
-        media: [],
-      },
-      {
-        name: 'September',
-        entries: [],
-        media: ['r15', 'z6'].map(resolveMediaToken),
+        media: ['r15'].map(resolveMediaToken),
       },
     ],
     media: [],

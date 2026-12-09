@@ -41,6 +41,7 @@ function App() {
     }
 
     const handlePopState = () => {
+      if (window.__lightboxActive) return
       requireFreshAuth()
     }
 
